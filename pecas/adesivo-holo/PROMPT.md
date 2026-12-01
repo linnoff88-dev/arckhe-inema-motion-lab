@@ -12,7 +12,7 @@ pode ser puxado para descolar, mostrando o verso do papel.
 Aparência:
 - Palco #0b0b0d com um holofote suave no centro (#f3efe7 a 9%, radial) e uma trama fina de
   pontos (#f3efe7 a 6%, 3 px). Rótulo no topo "ARCKHÉ AI · EDIÇêO HOLOGRÁFICA" (JetBrains Mono
-  500, 12 px, caixa alta, espaçamento 0.14em, âmbar #E2A23B). Abaixo da figurinha, uma pílula
+  500, 12 px, caixa alta, espaçamento 0.14em, âmbar #6C67BD). Abaixo da figurinha, uma pílula
   mono "ARCKHÉ AI · HOLO 1/250" (borda #f3efe7 a 14%) e a dica "Mexa o mouse para inclinar. Puxe
   o canto de baixo para descolar." (Inter, 55%).
 - Arte desenhada em canvas, em código (quadro de projeto 340x380, contorno #1a120c de 6 px,

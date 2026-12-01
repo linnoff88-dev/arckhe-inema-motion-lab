@@ -12,7 +12,7 @@ velocidade do ponteiro), e um botêo "Arrumar letras" põe tudo de volta no luga
 
 Aparência:
 - Fundo da página #0b0b0d; painel do rodapé #111114 com borda superior 1px #24242a.
-  Texto #f3efe7; texto secundário #f3efe7 a 60%; acento âmbar #E2A23B.
+  Texto #f3efe7; texto secundário #f3efe7 a 60%; acento âmbar #6C67BD.
 - Fontes Google: Sora 800 nas letras e 600 nos títulos; Inter 400/500 no corpo; JetBrains Mono 500
   nos rótulos (maiúsculas, espaçamento 0.12em, 11–12px).
 - Layout (de cima para baixo):
@@ -25,13 +25,13 @@ Aparência:
     da barra inferior, com o rótulo mono "CHêO · ARRASTE AS LETRAS" a 40%.
   - Barra inferior (~56px, pode quebrar em 2 linhas no celular): à esquerda
     "© 2026 ARCKHÉ AI · conteúdo aberto e gratuito" (ARCKHÉ AI é link para https://ARCKHÉ AI,
-    na cor sky #38bdf8 — único uso do sky); à direita o botêo "Arrumar letras" (borda 1.5px âmbar,
+    na cor sky #697B93 — único uso do sky); à direita o botêo "Arrumar letras" (borda 1.5px âmbar,
     texto âmbar, fundo transparente, raio 999px; hover: fundo âmbar, texto #0b0b0d).
 - Letras: blocos de largura 0.86×altura, altura = menor entre (largura útil ÷ 4.62), 30% da altura
   da tela e 200px; raio 22% da altura; contorno 3px; sombra dura 6px 6px 0 #000 (sem desfoque);
   brilho interno inset 0 -0.08em 0 rgba(0,0,0,.18). Letra em Sora 800, 62% da altura do bloco.
-  Cores: I âmbar #E2A23B / texto #0b0b0d · N creme #f3efe7 / texto #0b0b0d ·
-  E grafite #2a2a31 / texto #E2A23B / contorno #4a4a54 · M dourado #F2C76E / texto #0b0b0d ·
+  Cores: I âmbar #6C67BD / texto #0b0b0d · N creme #f3efe7 / texto #0b0b0d ·
+  E grafite #2a2a31 / texto #6C67BD / contorno #4a4a54 · M dourado #F2C76E / texto #0b0b0d ·
   A âmbar escuro #C9821F / texto #f3efe7. Contorno das demais: #0b0b0d.
 - Posiçêo "arrumada": as cinco lado a lado, centradas, apoiadas no chêo, intervalo 8% da altura.
 

@@ -12,18 +12,18 @@ setas e abre um resultado com Enter.
 
 Aparência:
 - Fundo da página #0b0b0d; superfícies #111114; paleta #141418. Texto #f3efe7; texto secundário #9a958c;
-  bordas rgba(243,239,231,.10). Acento âmbar #E2A23B. Sky #38bdf8 só no link "ARCKHÉ AI" (rodapé da
+  bordas rgba(243,239,231,.10). Acento âmbar #6C67BD. Sky #697B93 só no link "ARCKHÉ AI" (rodapé da
   paleta e link do toast).
 - Fontes Google: Sora 700 (logo e título da página), Inter 400/500/600 (corpo, itens, campo),
   JetBrains Mono 500 (teclas, rótulos de grupo, metadados, migalha).
 - Barra superior: 56 px de altura, fundo #0b0b0d com borda inferior rgba(243,239,231,.08). À esquerda
-  o logo "ARCKHÉ" #f3efe7 + ".CLUB" #E2A23B (Sora 700, 17 px). No centro a pílula. À direita links
+  o logo "ARCKHÉ" #f3efe7 + ".CLUB" #6C67BD (Sora 700, 17 px). No centro a pílula. À direita links
   "Cursos · Guias · Eventos" (Inter 14, #9a958c), ocultos abaixo de 760 px.
 - Pílula: <button>, altura 40 px, largura min(440 px, espaço livre), raio 999 px, fundo #111114, borda
   1 px rgba(243,239,231,.10); lupa 16 px #9a958c; texto Inter 14 #9a958c; à direita um chip de tecla
   (JetBrains Mono 12, fundo #1a1a1f, borda rgba(243,239,231,.12), raio 6 px) com "⌘K" no Mac e
   "Ctrl K" nos demais sistemas — o mesmo rótulo aparece no indicador de teclas da demonstraçêo. Hover:
-  borda âmbar a 45 %. Foco visível: contorno 2 px #E2A23B com afastamento 2 px. Abaixo de 520 px o texto
+  borda âmbar a 45 %. Foco visível: contorno 2 px #6C67BD com afastamento 2 px. Abaixo de 520 px o texto
   vira "Buscar…" e o chip some.
 - Página atrás: barra lateral de 220 px com links de docs (oculta abaixo de 760 px); conteúdo com migalha
   mono "docs / começar", título Sora 700 clamp(26 px, 4vw, 40 px) "Comece por aqui", parágrafo Inter 16 e
@@ -41,7 +41,7 @@ Aparência:
     direita (ex.: "18 aulas", "PT·EN·ES", "qui 20h"); o item selecionado troca o metadado por um chip "↵".
   - Realce: UM retângulo rgba(226,162,59,.10), raio 10 px, com barra âmbar de 2 px à esquerda, que
     desliza por baixo dos itens até o selecionado.
-  - Letras que casaram com a busca: <mark> âmbar #E2A23B, peso 600, fundo rgba(226,162,59,.14), raio 3 px.
+  - Letras que casaram com a busca: <mark> âmbar #6C67BD, peso 600, fundo rgba(226,162,59,.14), raio 3 px.
   - Rodapé 38 px: "↑↓ navegar · ↵ abrir · esc fechar" (mono 11 #9a958c) e o link "ARCKHÉ AI" em sky.
   - Sem resultado: "Nada encontrado para “x”" centrado, no mesmo espaço da lista.
   - Foco no campo: a borda inferior do cabeçalho fica âmbar a 60 %.

@@ -12,16 +12,16 @@ grande abaixo troca letra por letra.
 
 Aparência:
 - Página #0b0b0d com um brilho radial âmbar muito fraco (8%) atrás da barra. Texto #f3efe7,
-  texto secundário #f3efe7 a 62%, acento #E2A23B.
+  texto secundário #f3efe7 a 62%, acento #6C67BD.
 - Fontes Google: títulos Sora 700; corpo Inter 400/600; rótulos JetBrains Mono 500, 12 px, caixa alta,
   espaçamento 0.14em.
 - Layout centralizado, ocupando 100% da tela sem rolagem: rótulo "ARCKHÉ AI · NAVEGAÇêO" em âmbar;
   86 px de espaço para a capivara; a barra; o título (clamp 2.1–4.6 rem, espaçamento -0.035em, ponto
   final âmbar); uma frase de apoio (Inter, 62%); e a dica mono "Clique numa aba ou use as setas ← →" a 40%.
-- Barra estilo adesivo: fundo #111114, contorno 2.5 px #f3efe7, raio total, sombra dura 5px 5px 0 #E2A23B
+- Barra estilo adesivo: fundo #111114, contorno 2.5 px #f3efe7, raio total, sombra dura 5px 5px 0 #6C67BD
   (sem desfoque), 5 px de respiro interno. Abas: botões Inter 600 17 px, 15x26 px de preenchimento
   (13.5 px e 12x13 px abaixo de 520 px de largura, para caber em 360 px).
-- Pílula ativa: âmbar #E2A23B com contorno 2.5 px #0b0b0d; o texto da aba ativa fica #0b0b0d.
+- Pílula ativa: âmbar #6C67BD com contorno 2.5 px #0b0b0d; o texto da aba ativa fica #0b0b0d.
   Monte a pílula com três peças para nunca deformar as pontas: duas meias-luas (um círculo de
   altura H dentro de uma caixa de H/2 com overflow hidden) e um miolo retangular com borda só em
   cima e embaixo, esticado com scaleX.

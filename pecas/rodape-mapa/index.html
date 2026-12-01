@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rodapé mapa</title>
@@ -15,7 +16,7 @@
     --linha: #24242a;
     --texto: #f3efe7;
     --texto-2: rgba(243, 239, 231, .6);
-    --ambar: #E2A23B;
+    --ambar: #6C67BD;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow-x: hidden; background: var(--bg); color: var(--texto); }
@@ -140,8 +141,8 @@ window.MOTION = (() => {
   const api = { off: modo === 'off', xray: modo === 'xray', demo: q.get('demo') === '1' };
   if (!api.xray) return api;
   const css = document.createElement('style');
-  css.textContent = '.xr-box{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;border:1.5px dashed #E2A23B;border-radius:4px}' +
-    '.xr-tag{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;font:500 10px/1.25 "JetBrains Mono",ui-monospace,monospace;color:#0b0b0d;background:#E2A23B;padding:2px 6px;border-radius:3px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}';
+  css.textContent = '.xr-box{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;border:1.5px dashed #6C67BD;border-radius:4px}' +
+    '.xr-tag{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;font:500 10px/1.25 "JetBrains Mono",ui-monospace,monospace;color:#0b0b0d;background:#6C67BD;padding:2px 6px;border-radius:3px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}';
   document.head.appendChild(css);
   const pares = new Map();
   const desenhar = () => {
@@ -234,7 +235,7 @@ window.MOTION = (() => {
         const bw = (w - 12) / n - 6, bx = x0 + 8 + k * ((w - 12) / n), bh = 30 + ((i + k * 3 + j) % 4) * 10;
         const by = (k + i + j) % 2 ? y0 + 8 : y0 + h - 8 - bh;
         el('rect', { x: bx, y: by, width: bw, height: bh, rx: 3, fill: (k + j) % 2 ? '#24242b' : '#2b2b33' }, gCidade);
-        if ((i + j + k) % 3 === 0) for (let m = 0; m < 3; m++) el('rect', { x: bx + 5 + m * (bw - 12) / 2.6, y: by + 6, width: 4, height: 4, rx: 1, fill: '#E2A23B', opacity: .7 }, gCidade);
+        if ((i + j + k) % 3 === 0) for (let m = 0; m < 3; m++) el('rect', { x: bx + 5 + m * (bw - 12) / 2.6, y: by + 6, width: 4, height: 4, rx: 1, fill: '#6C67BD', opacity: .7 }, gCidade);
       }
     }
   }
@@ -267,9 +268,9 @@ window.MOTION = (() => {
   const pinos = DEST.map((n, k) => {
     const N = nos[n];
     const g = el('g', { 'data-xray': 'pino · cai com mola, amassa e solta uma onda', 'data-xray-tool': 'code' }, gVivos);
-    const onda = el('circle', { cx: 0, cy: 0, r: 14, fill: 'none', stroke: '#E2A23B', 'stroke-width': 2, opacity: 0 }, g);
+    const onda = el('circle', { cx: 0, cy: 0, r: 14, fill: 'none', stroke: '#6C67BD', 'stroke-width': 2, opacity: 0 }, g);
     const corpo = el('g', {}, g);
-    el('path', { d: 'M0 0 C-4 -8 -12 -14 -12 -24 A12 12 0 1 1 12 -24 C12 -14 4 -8 0 0Z', fill: '#E2A23B', stroke: '#0b0b0d', 'stroke-width': 2.5 }, corpo);
+    el('path', { d: 'M0 0 C-4 -8 -12 -14 -12 -24 A12 12 0 1 1 12 -24 C12 -14 4 -8 0 0Z', fill: '#6C67BD', stroke: '#0b0b0d', 'stroke-width': 2.5 }, corpo);
     el('circle', { cx: 0, cy: -24, r: 4.5, fill: '#0b0b0d' }, corpo);
     const t = el('text', { x: 0, y: -44, fill: '#f3efe7', 'font-family': 'JetBrains Mono, monospace', 'font-size': 11, 'letter-spacing': 1.5, 'text-anchor': 'middle' }, corpo);
     t.textContent = NOMES[k];
@@ -281,7 +282,7 @@ window.MOTION = (() => {
   const voltaCarro2 = [[0, 0], [3, 0], [3, 2], [0, 2]].map(([i, j]) => ({ x: X(i), y: Y(j) }));
   const carros = [
     { rota: voltaCarro, s: 0, v: 70, cor: '#f3efe7' },
-    { rota: voltaCarro, s: 380, v: 70, cor: '#E2A23B' },
+    { rota: voltaCarro, s: 380, v: 70, cor: '#6C67BD' },
     { rota: voltaCarro2, s: 100, v: 55, cor: '#7cc4e8' },
     { rota: [{ x: X(5), y: Y(6) }, { x: X(8), y: Y(6) }, { x: X(8), y: Y(5) }, { x: X(5), y: Y(5) }], s: 0, v: 60, cor: '#E86A4A' }
   ].map(c => {
@@ -293,7 +294,7 @@ window.MOTION = (() => {
   });
   const barco = el('g', { 'data-xray': 'barco · desce e sobe o rio', 'data-xray-tool': 'code' }, gVivos);
   el('path', { d: 'M-12 -5 L10 -5 L14 0 L10 5 L-12 5Z', fill: '#f3efe7', stroke: '#0b0b0d', 'stroke-width': 1.5 }, barco);
-  el('rect', { x: -6, y: -3, width: 9, height: 6, rx: 1.5, fill: '#E2A23B' }, barco);
+  el('rect', { x: -6, y: -3, width: 9, height: 6, rx: 1.5, fill: '#6C67BD' }, barco);
   const rioPts = [];
   const rioLen = rio.getTotalLength();
   for (let k = 0; k <= 160; k++) { const p = rio.getPointAtLength(rioLen * k / 160); rioPts.push({ x: p.x, y: p.y }); }
@@ -303,7 +304,7 @@ window.MOTION = (() => {
   });
 
   /* rota e capivara caminhante */
-  const rota = el('path', { d: '', fill: 'none', stroke: '#E2A23B', 'stroke-width': 3, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round', opacity: 0, 'data-xray': 'rota · aparece em opacidade e some na chegada', 'data-xray-tool': 'code' }, gVivos);
+  const rota = el('path', { d: '', fill: 'none', stroke: '#6C67BD', 'stroke-width': 3, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round', opacity: 0, 'data-xray': 'rota · aparece em opacidade e some na chegada', 'data-xray-tool': 'code' }, gVivos);
   const capi = el('g', { 'data-xray': 'capivara · anda pelo caminho mais curto e pula nas esquinas', 'data-xray-tool': 'code' }, gVivos);
   const capiCorpo = el('g', {}, capi);
   el('ellipse', { cx: 0, cy: 2, rx: 13, ry: 4, fill: 'rgba(0,0,0,.35)' }, capi);

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="day">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dia e noite</title>
@@ -31,7 +32,7 @@
     color-scheme: light;
   }
   :root[data-theme="night"] {
-    --bg: #0b0b0d; --surface: #111114; --fg: #f3efe7; --fg-2: #a69d90; --accent: #E2A23B;
+    --bg: #0b0b0d; --surface: #111114; --fg: #f3efe7; --fg-2: #a69d90; --accent: #6C67BD;
     --track: #26262c; --knob: #f3efe7; --line: rgba(243,239,231,.10);
     --hill-far: #1f2a44; --hill-near: #1a2832; --grass: #16241f; --grass-dark: #0f1a17;
     --wall: #3a3646; --wall-dark: #2c2936; --roof: #3a2420; --win-off: #1a1f2c; --door: #2a1d18;
@@ -126,7 +127,7 @@
     z-index: 10; opacity: 0; will-change: transform, opacity; }
   .ghost svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
   .ring { position: fixed; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%;
-    border: 2px solid #E2A23B; pointer-events: none; z-index: 9; opacity: 0; will-change: transform, opacity; }
+    border: 2px solid #6C67BD; pointer-events: none; z-index: 9; opacity: 0; will-change: transform, opacity; }
 
   @media (max-width: 759px) {
     main { grid-template-columns: 100%; grid-template-rows: auto minmax(0, 1fr); }
@@ -190,7 +191,7 @@
         </linearGradient>
         <radialGradient id="gSunGlow"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".75"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
         <radialGradient id="gMoonGlow"><stop offset="0" stop-color="#f3efe7" stop-opacity=".35"/><stop offset="1" stop-color="#f3efe7" stop-opacity="0"/></radialGradient>
-        <radialGradient id="gWin"><stop offset="0" stop-color="#E2A23B" stop-opacity=".55"/><stop offset="1" stop-color="#E2A23B" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gWin"><stop offset="0" stop-color="#6C67BD" stop-opacity=".55"/><stop offset="1" stop-color="#6C67BD" stop-opacity="0"/></radialGradient>
       </defs>
 
       <!-- céu -->
@@ -252,13 +253,13 @@
         <rect x="335" y="603" width="70" height="6" rx="2" fill="var(--wall-dark)"/>
       </g>
       <g id="lights">
-        <g class="lit"><circle cx="304" cy="490" r="36" fill="url(#gWin)"/><rect x="290" y="474" width="28" height="32" rx="3" fill="#E2A23B"/></g>
-        <g class="lit"><circle cx="370" cy="490" r="36" fill="url(#gWin)"/><rect x="356" y="474" width="28" height="32" rx="3" fill="#E2A23B"/></g>
-        <g class="lit"><circle cx="436" cy="490" r="36" fill="url(#gWin)"/><rect x="422" y="474" width="28" height="32" rx="3" fill="#E2A23B"/></g>
-        <g class="lit"><circle cx="304" cy="534" r="36" fill="url(#gWin)"/><rect x="290" y="518" width="28" height="32" rx="3" fill="#E2A23B"/></g>
-        <g class="lit"><circle cx="370" cy="534" r="36" fill="url(#gWin)"/><rect x="356" y="518" width="28" height="32" rx="3" fill="#E2A23B"/></g>
-        <g class="lit"><circle cx="436" cy="534" r="36" fill="url(#gWin)"/><rect x="422" y="518" width="28" height="32" rx="3" fill="#E2A23B"/></g>
-        <g class="lit"><circle cx="370" cy="430" r="40" fill="url(#gWin)"/><circle cx="370" cy="430" r="16" fill="#E2A23B"/></g>
+        <g class="lit"><circle cx="304" cy="490" r="36" fill="url(#gWin)"/><rect x="290" y="474" width="28" height="32" rx="3" fill="#6C67BD"/></g>
+        <g class="lit"><circle cx="370" cy="490" r="36" fill="url(#gWin)"/><rect x="356" y="474" width="28" height="32" rx="3" fill="#6C67BD"/></g>
+        <g class="lit"><circle cx="436" cy="490" r="36" fill="url(#gWin)"/><rect x="422" y="474" width="28" height="32" rx="3" fill="#6C67BD"/></g>
+        <g class="lit"><circle cx="304" cy="534" r="36" fill="url(#gWin)"/><rect x="290" y="518" width="28" height="32" rx="3" fill="#6C67BD"/></g>
+        <g class="lit"><circle cx="370" cy="534" r="36" fill="url(#gWin)"/><rect x="356" y="518" width="28" height="32" rx="3" fill="#6C67BD"/></g>
+        <g class="lit"><circle cx="436" cy="534" r="36" fill="url(#gWin)"/><rect x="422" y="518" width="28" height="32" rx="3" fill="#6C67BD"/></g>
+        <g class="lit"><circle cx="370" cy="430" r="40" fill="url(#gWin)"/><circle cx="370" cy="430" r="16" fill="#6C67BD"/></g>
       </g>
       <g id="schoolInk" fill="none" stroke="var(--door)" stroke-width="3" stroke-linecap="round" opacity=".55">
         <line x1="304" y1="474" x2="304" y2="506"/><line x1="370" y1="474" x2="370" y2="506"/><line x1="436" y1="474" x2="436" y2="506"/>

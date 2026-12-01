@@ -12,14 +12,14 @@ Um piloto automático joga sozinho até a pessoa assumir.
 Aparência:
 - Só a paleta da marca: fundo #111114, arena #0d0d10 com cantos de 16 px e uma vinheta
   radial suave (#131317 para #0a0a0c) pré-desenhada num canvas de fundo. Texto #f3efe7,
-  acento #E2A23B. Nada de azul, vermelho ou linhas de CRT.
+  acento #6C67BD. Nada de azul, vermelho ou linhas de CRT.
 - Tipografia (Google Fonts): marca Sora 800; rótulos JetBrains Mono 500 a partir de 12 px;
   corpo e tijolos Inter (links 15 px no desktop, 14 px no celular). Nenhum texto abaixo de
   12 px.
 - Topo enxuto: "ARCKHÉ AI" à esquerda; à direita o modo em mono âmbar ("piloto
   automático" / "você joga", some no celular) e três vidas (quadradinhos âmbar de 10 px).
 - Parede 4 x 5, uma linha por grupo (cursos, eventos, buscas, clube), cada linha de um tom
-  da marca: âmbar #E2A23B, dourado #F2C76E, creme #f3efe7 e âmbar escuro #C9821F. Tijolos
+  da marca: âmbar #6C67BD, dourado #F2C76E, creme #f3efe7 e âmbar escuro #C9821F. Tijolos
   chapados com cantos de 7 px e o nome em Inter 600 escuro, sem halo.
 - Raquete: pílula âmbar de 12 px de altura (14% da largura, 70 a 140 px) com brilho leve.
   Bola: quadrado arredondado creme de 12 px com um "i" escuro.

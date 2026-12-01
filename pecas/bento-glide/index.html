@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bento Glide · ARCKHÉ Motion Lab</title>
@@ -11,7 +12,7 @@
 <style>
 :root{
   --bg:#0b0b0d; --card:#111114; --mini:#16161a; --ink:#f3efe7; --ink2:rgba(243,239,231,.62);
-  --line:rgba(243,239,231,.07); --amber:#E2A23B; --amber-hi:#ffd48a; --sky:#38bdf8;
+  --line:rgba(243,239,231,.07); --amber:#6C67BD; --amber-hi:#ffd48a; --sky:#697B93;
   --gap:12px; --r:18px;
 }
 *{box-sizing:border-box}
@@ -105,11 +106,11 @@ body{font:400 clamp(11px,1.05vw,13.5px)/1.45 Inter,system-ui,sans-serif;overflow
 
 /* ---------- VIP ---------- */
 .av{left:12%;top:30%;width:clamp(26px,3.2vw,36px);height:clamp(26px,3.2vw,36px);border-radius:50%;border:2px solid var(--mini);
-  display:grid;place-items:center;font:600 11px/1 Sora,sans-serif;color:#1a1206;
+  display:grid;place-items:center;font:600 11px/1 Sora,sans-serif;color:#0a0a14;
   transform:translate(calc(var(--k)*clamp(16px,1.9vw,24px)),calc(var(--y)*1px));opacity:.45;
   transition:transform 380ms cubic-bezier(.3,1.3,.5,1),opacity 300ms}
 .tile.awake .av,.rm .av{transform:translateX(calc(var(--k)*clamp(12px,1.4vw,17px)));opacity:1;transition-delay:calc(var(--k)*70ms)}
-.badge{left:14%;bottom:16%;padding:4px 8px;border-radius:6px;background:var(--amber);color:#1a1206;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;
+.badge{left:14%;bottom:16%;padding:4px 8px;border-radius:6px;background:var(--amber);color:#0a0a14;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;
   transform:scale(.6);opacity:0;transition:transform 200ms,opacity 200ms}
 .tile.awake .badge,.rm .badge{transform:none;opacity:1;transition:transform 380ms cubic-bezier(.3,1.8,.5,1) 300ms,opacity 200ms 300ms}
 
@@ -230,7 +231,7 @@ body{font:400 clamp(11px,1.05vw,13.5px)/1.45 Inter,system-ui,sans-serif;overflow
       <span class="lbl">04 · Buscas</span>
       <div class="mini" aria-hidden="true">
         <div class="sbox">
-          <svg class="lupa" viewBox="0 0 24 24" fill="none" stroke="#E2A23B" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <svg class="lupa" viewBox="0 0 24 24" fill="none" stroke="#6C67BD" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
           <span class="typed"></span><span class="caret"></span>
         </div>
         <div class="res" style="--k:0"></div><div class="res" style="--k:1"></div><div class="res" style="--k:2"></div>
@@ -242,7 +243,7 @@ body{font:400 clamp(11px,1.05vw,13.5px)/1.45 Inter,system-ui,sans-serif;overflow
       <span class="lbl">05 · VIP</span>
       <div class="mini" aria-hidden="true">
         <div class="av" style="--k:0;--y:-7;background:#ffd48a">A</div>
-        <div class="av" style="--k:1;--y:6;background:#E2A23B">N</div>
+        <div class="av" style="--k:1;--y:6;background:#6C67BD">N</div>
         <div class="av" style="--k:2;--y:-4;background:#c98a2a">L</div>
         <div class="av" style="--k:3;--y:8;background:#f0b85a">+</div>
         <div class="badge">VIP</div>
@@ -262,7 +263,7 @@ body{font:400 clamp(11px,1.05vw,13.5px)/1.45 Inter,system-ui,sans-serif;overflow
     <a class="tile t-videos" style="--i:6" data-mini="videos" href="https://ARCKHÉ AI" target="_blank" rel="noopener" aria-label="Vídeos">
       <span class="lbl">07 · Vídeos</span>
       <div class="mini" aria-hidden="true">
-        <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="#1a1206"/></svg></div>
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="#0a0a14"/></svg></div>
         <div class="tl"></div><div class="tlf"></div>
         <div class="tc">02:48</div>
       </div>

@@ -12,7 +12,7 @@ tonta quando ela mesma é clicada.
 
 Aparência:
 - Fundo #0b0b0d com um brilho radial âmbar (9%) no alto. Texto #f3efe7, secundário a 62%,
-  acento #E2A23B.
+  acento #6C67BD.
 - Fontes Google: título Sora 800; corpo Inter 400/600; rótulos JetBrains Mono 500, 12 px, caixa
   alta, espaçamento 0.14em.
 - No alto, centralizado: rótulo "ARCKHÉ AI · COMPANHIA"; título "Um amigo para o seu cursor."

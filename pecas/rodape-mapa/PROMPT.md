@@ -11,7 +11,7 @@ cartêo, o pino daquele ponto cai no mapa e uma capivara caminha pelo caminho ma
 até lá, com a câmera acompanhando.
 
 Aparência:
-- Fundo #111114, borda de cima #24242a. Texto #f3efe7, secundário a 60%, acento #E2A23B.
+- Fundo #111114, borda de cima #24242a. Texto #f3efe7, secundário a 60%, acento #6C67BD.
 - Tipografia (Google Fonts): marca Sora 800; cidades Sora 600; corpo Inter; horas, rótulos e
   nomes no mapa JetBrains Mono 500, caixa alta nos rótulos.
 - Layout em duas colunas (38% / 62%); no celular (até 800 px) uma coluna, mapa embaixo com

@@ -10,14 +10,14 @@ até cobrir a tela, os itens sobem de uma máscara, e uma prévia mostra a arte 
 segue o ponteiro; no toque e em telas estreitas ela fica num lugar fixo abaixo da lista, sem cobrir nada.
 
 Aparência:
-- Fundo #0b0b0d com degradê radial até #111114. Marca "ARCKHÉ AI" em Sora 800 18 px, ".CLUB" em #E2A23B,
+- Fundo #0b0b0d com degradê radial até #111114. Marca "ARCKHÉ AI" em Sora 800 18 px, ".CLUB" em #6C67BD,
   no canto superior esquerdo.
 - Botêo pill de 46 px de altura, fundo #f3efe7, texto #0b0b0d em Inter 600. Dentro: duas barras de 2 px que
   viram um X, e o rótulo "Menu" que rola para "Fechar".
 - Capa: três linhas em Sora 800, tamanho clamp(2,2rem, 8,4vw, 6,6rem), entrelinha 1,02. Linhas: "Cursos grátis,",
-  "aprenda no seu" (em #E2A23B) e "ritmo.".
+  "aprenda no seu" (em #6C67BD) e "ritmo.".
 - Mascote: capivara em SVG parada no canto inferior direito, marrom #9b6b43, com sombra #7a5232 e olho #17120f.
-- Veu: círculo #E2A23B. Menu: texto #17120f. Itens: número em JetBrains Mono 500 e nome em Sora 800
+- Veu: círculo #6C67BD. Menu: texto #17120f. Itens: número em JetBrains Mono 500 e nome em Sora 800
   com clamp(2,3rem, 9vw, 6,6rem), cada item com 14 vh de altura. Itens: Cursos, Eventos, Buscas, Comunidade.
 - Rodapé do menu, em JetBrains Mono 500, caixa alta, 12 px: "ARCKHÉ AI" à esquerda, três pills com contorno
   (YouTube, Instagram, Telegram) no centro e o relógio de Brasília à direita ("hh:mm:ss · Brasília").

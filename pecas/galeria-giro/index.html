@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galeria giro</title>
@@ -14,7 +15,7 @@
     --painel: #111114;
     --texto: #f3efe7;
     --texto-2: rgba(243, 239, 231, .6);
-    --ambar: #E2A23B;
+    --ambar: #6C67BD;
     --cw: 260px;
     --ch: 162px;
   }
@@ -187,8 +188,8 @@ window.MOTION = (() => {
   const api = { off: modo === 'off', xray: modo === 'xray', demo: q.get('demo') === '1' };
   if (!api.xray) return api;
   const css = document.createElement('style');
-  css.textContent = '.xr-box{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;border:1.5px dashed #E2A23B;border-radius:4px}' +
-    '.xr-tag{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;font:500 10px/1.25 "JetBrains Mono",ui-monospace,monospace;color:#0b0b0d;background:#E2A23B;padding:2px 6px;border-radius:3px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}';
+  css.textContent = '.xr-box{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;border:1.5px dashed #6C67BD;border-radius:4px}' +
+    '.xr-tag{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;font:500 10px/1.25 "JetBrains Mono",ui-monospace,monospace;color:#0b0b0d;background:#6C67BD;padding:2px 6px;border-radius:3px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}';
   document.head.appendChild(css);
   const pares = new Map();
   const desenhar = () => {
@@ -233,18 +234,18 @@ window.MOTION = (() => {
   const AUTO_PASSO = 2400;             // ms entre avanços automáticos
 
   const PROJETOS = [
-    ['Ata', 'Anotador de reuniões que roda no seu computador.', 'projeto', ['#E2A23B', '#F2C76E'], 0],
-    ['Filmarca', 'Transforma o site da marca num filme curto.', 'projeto', ['#f3efe7', '#E2A23B'], 1],
+    ['Ata', 'Anotador de reuniões que roda no seu computador.', 'projeto', ['#6C67BD', '#F2C76E'], 0],
+    ['Filmarca', 'Transforma o site da marca num filme curto.', 'projeto', ['#f3efe7', '#6C67BD'], 1],
     ['Cardshorts', 'Roteiro vira short de cartões narrado.', 'kit', ['#7cc4e8', '#f3efe7'], 2],
-    ['Motion Lab', 'Peças animadas com o prompt para refazer.', 'guia', ['#E2A23B', '#C9821F'], 3],
+    ['Motion Lab', 'Peças animadas com o prompt para refazer.', 'guia', ['#6C67BD', '#C9821F'], 3],
     ['Arena da Capivara', 'Modelos de IA desenhando a mesma capivara.', 'teste', ['#F2C76E', '#9b6b43'], 4],
     ['Atende Clínica', 'Atendimento de clínica com agenda e avisos.', 'kit', ['#9fd3c4', '#f3efe7'], 5],
     ['ARCKHÉ Mods', 'Extensões em português para agentes de código.', 'kit', ['#C9821F', '#F2C76E'], 0],
     ['Mentor', 'Um mentor treinado com o seu próprio conteúdo.', 'kit', ['#f3efe7', '#7cc4e8'], 1],
     ['Carisma', 'Treino de fala com retorno por voz.', 'projeto', ['#E86A4A', '#F2C76E'], 2],
     ['Docflow', 'Um tema vira documentário narrado.', 'projeto', ['#b69cff', '#f3efe7'], 3],
-    ['Publica', 'Sobe vídeo para o canal direto do terminal.', 'ferramenta', ['#E2A23B', '#f3efe7'], 4],
-    ['Agent Runtime', 'Kit para rodar agentes com regras claras.', 'kit', ['#7cc4e8', '#E2A23B'], 5]
+    ['Publica', 'Sobe vídeo para o canal direto do terminal.', 'ferramenta', ['#6C67BD', '#f3efe7'], 4],
+    ['Agent Runtime', 'Kit para rodar agentes com regras claras.', 'kit', ['#7cc4e8', '#6C67BD'], 5]
   ];
 
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;

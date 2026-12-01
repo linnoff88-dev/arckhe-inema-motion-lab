@@ -10,10 +10,10 @@ ponteiro e os ícones crescem conforme a distância, um rótulo aparece sobre o 
 
 Aparência:
 - Fundo #0b0b0d com degradê radial até #111114. Três manchas desfocadas (blur 70 px, opacidade 0,3) em
-  #E2A23B, #8a4b1f e #2e2a57, que derivam devagar.
+  #6C67BD, #8a4b1f e #2e2a57, que derivam devagar.
 - Título em Sora 800, tamanho clamp(2,6rem, 9vw, 6,4rem), cor #f3efe7. Ele mostra o nome da seçêo clicada
   (começa em "Início"). Abaixo, subtítulo Inter 400 em #a69d90.
-- Rótulo de topo em JetBrains Mono 500, 12 px, caixa alta, #E2A23B.
+- Rótulo de topo em JetBrains Mono 500, 12 px, caixa alta, #6C67BD.
 - Barra: vidro com fundo rgba(22,22,28,0.46), desfoque 18 px com saturaçêo 190%, borda 1 px branca a 12%,
   raio 26 px, sombra interna no topo. Padding 12 px, borda 1 px (largura total = conteúdo + 26 px).
 - Oito ícones em azulejos de raio 23%, com gradiente de branco a 20% para branco a 4%, borda branca a 14%.

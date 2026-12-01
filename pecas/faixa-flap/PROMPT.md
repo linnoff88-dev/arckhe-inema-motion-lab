@@ -10,14 +10,14 @@ as próximas lives do ARCKHÉ AI, e o menu também é feito de tiles.
 
 Aparência:
 - Fundo #0b0b0d com vinheta. Placa #121212 com listras finas, raio 14 px, sombra profunda, largura máxima de 1140 px.
-- Topo: um círculo amarelo #FFD33D com a letra "i" e a marca "ARCKHÉ AI" em Sora 800, ".CLUB" em #E2A23B.
+- Topo: um círculo amarelo #FFD33D com a letra "i" e a marca "ARCKHÉ AI" em Sora 800, ".CLUB" em #6C67BD.
 - Cada tile tem fundo #1E1E1E, linha central escura de 1 px, texto em JetBrains Mono 500 com 62% da altura do tile.
   Cores: horários e status #FFD33D; títulos e o cabeçalho "PRÓXIMAS LIVES" em #F3EEE2; rótulos de coluna em #a69d90;
-  avisos em #E2A23B.
+  avisos em #6C67BD.
 - Tamanho do tile: largura calculada pela tela (máximo 1100 px no total, espaço de 2 px entre tiles), altura de 1,5 ×
   largura. Em telas de 640 px ou mais: quatro colunas (HORA 5, TEMA 22, SALA 5, STATUS 14) e relógio "hh:mm" no
   cabeçalho. Em telas menores: duas colunas (TEMA 14, STATUS 10), sem relógio e sem horário.
-- Faixa de avisos: 26 tiles em #E2A23B. Mensagens: "CURSOS GRÁTIS ARCKHÉ AI", "LIVES TODA SEMANA NO AR" e
+- Faixa de avisos: 26 tiles em #6C67BD. Mensagens: "CURSOS GRÁTIS ARCKHÉ AI", "LIVES TODA SEMANA NO AR" e
   "PRATIQUE COM AGENTES".
 - Lâmpada de status ao lado de cada evento: apagada (#3a2b12), acesa em âmbar com brilho (em "ENTRANDO" ela pisca).
 - Menu: quatro itens (CURSOS, EVENTOS, BUSCAS, VIP) de oito tiles cada, em #f3efe7.
@@ -39,7 +39,7 @@ Regras:
 - JavaScript puro e CSS, sem biblioteca. Um único requestAnimationFrame, pausado com IntersectionObserver e com a aba oculta.
 - Os flips sêo feitos com transform (rotateX) e opacidade. Os tiles sêo elementos HTML, sem canvas.
 - Nunca capturar a rolagem: sem preventDefault.
-- Acessível: cada item do menu é um link real com foco visível (contorno de 3 px em #E2A23B). A faixa de avisos é
+- Acessível: cada item do menu é um link real com foco visível (contorno de 3 px em #6C67BD). A faixa de avisos é
   um botêo com Enter e Espaço.
 - prefers-reduced-motion ou ?motion=off: as letras trocam na hora, sem flip. O quadro continua atualizando o texto.
 - ?demo=1: nenhum comportamento muda (o quadro já se mexe sozinho).

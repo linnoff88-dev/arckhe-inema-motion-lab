@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revela carga</title>
@@ -14,7 +15,7 @@
     --painel: #111114;
     --texto: #f3efe7;
     --texto-2: rgba(243, 239, 231, .6);
-    --ambar: #E2A23B;
+    --ambar: #6C67BD;
     --creme: #f3efe7;
     --tinta: #0b0b0d;
   }
@@ -214,10 +215,10 @@
         <g clip-path="url(#recorte)">
           <g id="liquido" data-xray="enchimento âmbar · sobe com a carga (translateY), a onda corre de lado" data-xray-tool="code">
             <path id="onda2" fill="#C9821F" d=""/>
-            <path id="onda1" fill="#E2A23B" d=""/>
+            <path id="onda1" fill="#6C67BD" d=""/>
           </g>
         </g>
-        <g id="contorno" fill="none" stroke="#E2A23B" stroke-width="2" stroke-linecap="round" transform="scale(1.12)"></g>
+        <g id="contorno" fill="none" stroke="#6C67BD" stroke-width="2" stroke-linecap="round" transform="scale(1.12)"></g>
       </svg>
     </div>
     <div class="etapa" id="etapa" data-xray="etapa da carga · troca a cada terço" data-xray-tool="code"><b>01 / 03</b> · cursos</div>
@@ -236,8 +237,8 @@ window.MOTION = (() => {
   const api = { off: modo === 'off', xray: modo === 'xray', demo: q.get('demo') === '1' };
   if (!api.xray) return api;
   const css = document.createElement('style');
-  css.textContent = '.xr-box{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;border:1.5px dashed #E2A23B;border-radius:4px}' +
-    '.xr-tag{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;font:500 10px/1.25 "JetBrains Mono",ui-monospace,monospace;color:#0b0b0d;background:#E2A23B;padding:2px 6px;border-radius:3px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}';
+  css.textContent = '.xr-box{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;border:1.5px dashed #6C67BD;border-radius:4px}' +
+    '.xr-tag{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;font:500 10px/1.25 "JetBrains Mono",ui-monospace,monospace;color:#0b0b0d;background:#6C67BD;padding:2px 6px;border-radius:3px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}';
   document.head.appendChild(css);
   const pares = new Map();
   const desenhar = () => {

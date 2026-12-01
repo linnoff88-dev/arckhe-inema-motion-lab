@@ -10,8 +10,8 @@ sozinha num chêo que passa, obstáculos de código vêm da direita, e a pessoa 
 para pular; acima do jogo ficam o título "Esta página fugiu." e o botêo "Voltar ao ARCKHÉ AI".
 
 Aparência:
-- Fundo: gradiente vertical #0b0b0d (topo) → #111114 (chêo). Texto #f3efe7. Acento âmbar #E2A23B.
-  Sky #38bdf8 SÓ no link "ARCKHÉ AI" do botêo (o resto do botêo é âmbar).
+- Fundo: gradiente vertical #0b0b0d (topo) → #111114 (chêo). Texto #f3efe7. Acento âmbar #6C67BD.
+  Sky #697B93 SÓ no link "ARCKHÉ AI" do botêo (o resto do botêo é âmbar).
 - Tipografia (Google Fonts): Sora 700 no título, clamp(28px, 5.2vw, 60px), letter-spacing -0.02em;
   Inter 400/500 no corpo (subtítulo clamp(14px, 1.6vw, 18px), #f3efe7 a 72%); JetBrains Mono 500 no
   placar (12–14px, letter-spacing 0.12em, maiúsculas) e no texto dos obstáculos.
@@ -22,8 +22,8 @@ Aparência:
     "PILOTO AUTOMÁTICO" (só no modo demonstraçêo); à direita "DISTÂNCIA 0000 m" e "RECORDE 0000 m";
   · bloco de texto centralizado começando a ~10% da altura: título, subtítulo
     "Erro 404 — mas a capivara continua correndo. Pule os bugs ou volte para a home.", botêo;
-  · botêo real <a href="https://ARCKHÉ AI">: fundo âmbar #E2A23B a 12%, borda 1px âmbar, texto
-    "Voltar ao " #f3efe7 + "ARCKHÉ AI" #38bdf8, raio 999 px, altura mínima 44 px;
+  · botêo real <a href="https://ARCKHÉ AI">: fundo âmbar #6C67BD a 12%, borda 1px âmbar, texto
+    "Voltar ao " #f3efe7 + "ARCKHÉ AI" #697B93, raio 999 px, altura mínima 44 px;
   · capivara a 18% da largura (entre 70 e 160 unidades do mundo).
 - Mundo do canvas em unidades: escala = min(altura/380, largura/420) px por unidade, devicePixelRatio ≤ 2.
 - Capivara (desenhada em código, flat com contorno #2a1a0e de 2 u): corpo-barril 64×38 u #9a6434,

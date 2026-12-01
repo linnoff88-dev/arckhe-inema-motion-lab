@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Botões de geleia · ARCKHÉ Motion Lab</title>
@@ -8,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0d;--bg2:#141217;--fg:#f3efe7;--fg2:#a69d90;--acc:#E2A23B;--ink:#17120f}
+:root{--bg:#0b0b0d;--bg2:#141217;--fg:#f3efe7;--fg2:#a69d90;--acc:#6C67BD;--ink:#17120f}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow:hidden}
 .palco{position:fixed;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,var(--bg2) 0%,var(--bg) 70%)}
@@ -88,10 +89,10 @@ h1{text-wrap:balance;margin:14px 0 10px;font:800 clamp(2rem,6vw,4.2rem)/1.05 Sor
   var W = 220, H = 76, PIN = 72, K = 230, D = 6.5, KC = 120, KS = 360, DS = 10;
   /* paleta ARCKHÉ: âmbar, creme, grafite (fundo) e um único verde discreto de apoio */
   var BOTOES = [
-    {rotulo: 'Inscrever-se', cor: '#E2A23B', claro: '#F4C977', escuro: '#8C5C14', tinta: '#0b0b0d', luz: .42, aro: 'rgba(255,240,210,.6)', acao: 'conta', pilula: 12},
+    {rotulo: 'Inscrever-se', cor: '#6C67BD', claro: '#F4C977', escuro: '#8C5C14', tinta: '#0b0b0d', luz: .42, aro: 'rgba(255,240,210,.6)', acao: 'conta', pilula: 12},
     {rotulo: 'Curtir', cor: '#2a262d', claro: '#3d3842', escuro: '#0e0d10', tinta: '#f3efe7', luz: .14, aro: 'rgba(226,162,59,.75)', acao: 'coracoes'},
     {rotulo: 'Pegar o kit', cor: '#f3efe7', claro: '#ffffff', escuro: '#a99e8c', tinta: '#0b0b0d', luz: .5, aro: 'rgba(255,255,255,.7)', acao: 'caixa'},
-    {rotulo: 'Assistir', cor: '#2a262d', claro: '#3d3842', escuro: '#0e0d10', tinta: '#E2A23B', luz: .14, aro: 'rgba(243,239,231,.35)', acao: 'pulso'},
+    {rotulo: 'Assistir', cor: '#2a262d', claro: '#3d3842', escuro: '#0e0d10', tinta: '#6C67BD', luz: .14, aro: 'rgba(243,239,231,.35)', acao: 'pulso'},
     {rotulo: 'Baixar kit', cor: '#86A98E', claro: '#B5CFBA', escuro: '#435C49', tinta: '#0b0b0d', luz: .36, aro: 'rgba(240,250,242,.5)', acao: 'seta'}
   ];
   var nInsc = document.getElementById('n-insc'), nCurt = document.getElementById('n-curt'), nKit = document.getElementById('n-kit'), curtidas = 0;
@@ -125,8 +126,8 @@ h1{text-wrap:balance;margin:14px 0 10px;font:800 clamp(2rem,6vw,4.2rem)/1.05 Sor
   }
   function spring(o, tgt, dt, k, d) { var a = (tgt - o.x) * k - o.v * d; o.v += a * dt; o.x += o.v * dt; }
   var ICONES = {
-    caixa: '<svg class="caixinha" viewBox="0 0 34 34"><rect x="5" y="9" width="24" height="20" rx="3" fill="#F3EFE7"/><rect x="5" y="9" width="24" height="6" rx="2" fill="#D9D1C2"/><rect x="15" y="9" width="4" height="20" fill="#E2A23B"/></svg>',
-    seta: '<svg class="caixinha" viewBox="0 0 34 34"><path d="M17 4v18m-8-7 8 8 8-8" fill="none" stroke="#f3efe7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="26" width="22" height="4" rx="2" fill="#E2A23B"/></svg>'
+    caixa: '<svg class="caixinha" viewBox="0 0 34 34"><rect x="5" y="9" width="24" height="20" rx="3" fill="#F3EFE7"/><rect x="5" y="9" width="24" height="6" rx="2" fill="#D9D1C2"/><rect x="15" y="9" width="4" height="20" fill="#6C67BD"/></svg>',
+    seta: '<svg class="caixinha" viewBox="0 0 34 34"><path d="M17 4v18m-8-7 8 8 8-8" fill="none" stroke="#f3efe7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="26" width="22" height="4" rx="2" fill="#6C67BD"/></svg>'
   };
   var geleias = [];
   BOTOES.forEach(function (b, i) {
@@ -220,7 +221,7 @@ h1{text-wrap:balance;margin:14px 0 10px;font:800 clamp(2rem,6vw,4.2rem)/1.05 Sor
         /* corações saem das duas pontas da cápsula, para os lados e para cima, por trás das peles */
         for (var k = 0; k < 12; k++) {
           var c = document.createElement('span');
-          var cor = k % 3 === 2 ? '#f3efe7' : '#E2A23B';
+          var cor = k % 3 === 2 ? '#f3efe7' : '#6C67BD';
           c.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3.2 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6.1 3.9 4.6 7.4C19.5 16.4 12 21 12 21z" fill="' + cor + '"/></svg>';
           g.partic.appendChild(c);
           var lado = k % 2 ? 1 : -1;

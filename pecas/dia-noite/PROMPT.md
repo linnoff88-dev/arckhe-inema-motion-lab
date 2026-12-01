@@ -15,7 +15,7 @@ Aparência:
   - Dia: fundo #f6f1e7, superfície #efe6d4, texto #17120f, texto secundário #5b4f45,
     acento #b45309 (âmbar/dourado), trilho do interruptor #e6d6b8.
   - Noite: fundo #0b0b0d, superfície #111114, texto #f3efe7, texto secundário #a69d90,
-    acento #E2A23B, trilho do interruptor #26262c.
+    acento #6C67BD, trilho do interruptor #26262c.
 - Tipografia (Google Fonts): títulos Sora 600; corpo Inter 400; rótulos JetBrains Mono 500,
   12 px, caixa alta, espaçamento 0.14em.
 - Layout, ocupa 100% da viewport, sem rolagem:
@@ -64,7 +64,7 @@ roda ao contrário, exceto onde indicado):
 6. Estrelas: cada uma aparece quando p passa de 0.25 + i·0.022 (uma a uma, ~50 ms entre elas),
    crescendo de escala 0.2 a 1; à noite cintilam (opacidade 0.6–1, período 1.8–4 s por estrela).
 7. Janelas: acendem em sequência quando p passa de 0.4 + i·0.07 (~150 ms entre elas), âmbar
-   #E2A23B com halo; a janela redonda é a última. Ao ir para o dia apagam na ordem inversa.
+   #6C67BD com halo; a janela redonda é a última. Ao ir para o dia apagam na ordem inversa.
 8. Capivara: indo para a noite, entre p 0.3 e 0.7 ela boceja (cabeça sobe 9°, boca abre) e entre
    p 0.65 e 0.85 as pálpebras descem e fecham; três "z" sobem devagar do focinho enquanto dorme
    (ciclo de 3 s). Indo para o dia: os olhos abrem entre p 0.6 e 0.3, e a orelha dá uma tremidinha.

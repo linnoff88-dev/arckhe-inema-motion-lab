@@ -10,13 +10,13 @@ pontos com mola. O rótulo acompanha a pele. Os botões sêo para a página do A
 
 Aparência:
 - Fundo #0b0b0d com degradê radial até #141217. Título em Sora 800 (clamp 2 a 4,2 rem, com "Botões com corpo
-  de geleia.", quebra equilibrada), subtítulo em Inter 400 com #a69d90, e selo em JetBrains Mono 500, caixa alta, #E2A23B.
+  de geleia.", quebra equilibrada), subtítulo em Inter 400 com #a69d90, e selo em JetBrains Mono 500, caixa alta, #6C67BD.
 - Paleta só da marca ARCKHÉ: âmbar, creme, grafite e um único verde discreto de apoio. Nada de rosa, lilás,
   ciano ou verde-limêo.
-  "Inscrever-se" âmbar #E2A23B (claro #F4C977, escuro #8C5C14), texto #0b0b0d;
+  "Inscrever-se" âmbar #6C67BD (claro #F4C977, escuro #8C5C14), texto #0b0b0d;
   "Curtir" grafite #2a262d (claro #3d3842, escuro #0e0d10), texto creme #f3efe7 e aro âmbar a 75%;
   "Pegar o kit" creme #f3efe7 (claro #ffffff, escuro #a99e8c), texto #0b0b0d;
-  "Assistir" grafite como "Curtir", texto âmbar #E2A23B e aro creme a 35%;
+  "Assistir" grafite como "Curtir", texto âmbar #6C67BD e aro creme a 35%;
   "Baixar kit" verde sálvia #86A98E (claro #B5CFBA, escuro #435C49), texto #0b0b0d.
 - Cinco botões de 220 × 76 px. Desktop: grade de três por linha (dois na segunda), 40 px entre colunas e 56 px
   entre linhas, centrada na vertical no espaço entre o título e o painel.
@@ -59,7 +59,7 @@ Regras:
   IntersectionObserver fora da tela e com a aba oculta.
 - A pele é desenho vetorial (o atributo d é recalculado por quadro, como um canvas). Os elementos HTML se movem
   só com transform e opacity.
-- Os botões sêo <button> reais, sobrepostos ao SVG, com aria-label. Foco visível de 3 px em #E2A23B. Enter e Espaço
+- Os botões sêo <button> reais, sobrepostos ao SVG, com aria-label. Foco visível de 3 px em #6C67BD. Enter e Espaço
   apertam o botêo com o mesmo efeito de pressionar e soltar.
 - Nunca capturar a rolagem: sem preventDefault em wheel ou touchmove.
 - prefers-reduced-motion ou ?motion=off: a pele vai direto à forma final, sem molas, sem corações, sem caixa, sem

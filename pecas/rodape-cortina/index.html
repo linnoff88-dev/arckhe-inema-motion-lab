@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rodapé cortina</title>
@@ -18,7 +19,7 @@
 <style>
   :root {
     --bg: #0b0b0d; --surface: #111114; --fg: #f3efe7; --fg-2: rgba(243,239,231,.58);
-    --accent: #E2A23B; --ink: #17120f; --paper: #f3efe7;
+    --accent: #6C67BD; --ink: #17120f; --paper: #f3efe7;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; }
@@ -183,8 +184,8 @@
           <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3efe7" stop-opacity="0"/><stop offset="1" stop-color="#f6d9a6"/></linearGradient>
         </defs>
         <rect x="0" y="0" width="1200" height="400" fill="url(#skyg)"/>
-        <circle cx="820" cy="250" r="86" fill="#E2A23B"/>
-        <circle cx="820" cy="250" r="120" fill="#E2A23B" opacity=".18"/>
+        <circle cx="820" cy="250" r="86" fill="#6C67BD"/>
+        <circle cx="820" cy="250" r="120" fill="#6C67BD" opacity=".18"/>
         <path d="M0 250 Q160 190 320 230 T640 220 T960 200 T1200 230 V400 H0Z" fill="#e3cfa9"/>
         <path d="M0 300 Q200 240 420 285 T820 280 T1200 260 V400 H0Z" fill="#cdb084"/>
         <path d="M0 350 Q260 300 560 335 T1200 320 V400 H0Z" fill="#a8845a"/>
@@ -480,10 +481,10 @@
 <!-- Raio-X: ?motion=xray desenha contorno e etiqueta em tudo que se move -->
 <style>
   .xr-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-  .xr-box { position: absolute; left: 0; top: 0; border: 1.5px dashed #E2A23B; border-radius: 6px; }
+  .xr-box { position: absolute; left: 0; top: 0; border: 1.5px dashed #6C67BD; border-radius: 6px; }
   .xr-tag { position: absolute; left: -1.5px; bottom: 100%; margin-bottom: 3px; white-space: nowrap;
     font: 500 10px/1.25 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .03em;
-    color: #0b0b0d; background: #E2A23B; padding: 3px 6px; border-radius: 4px; }
+    color: #0b0b0d; background: #6C67BD; padding: 3px 6px; border-radius: 4px; }
   .xr-box.below .xr-tag { bottom: auto; top: 100%; margin: 3px 0 0; }
 </style>
 <script>

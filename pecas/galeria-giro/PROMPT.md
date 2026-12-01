@@ -10,7 +10,7 @@ um foco de luz, refletidos num chêo escuro. A pessoa arrasta para girar, solta 
 anel para no cartêo mais próximo; clicar no cartêo da frente abre o projeto em destaque.
 
 Aparência:
-- Fundo #0b0b0d com um leve degradê radial #141418 no alto. Texto #f3efe7, acento #E2A23B.
+- Fundo #0b0b0d com um leve degradê radial #141418 no alto. Texto #f3efe7, acento #6C67BD.
 - Tipografia (Google Fonts): título grande Sora 200; títulos menores Sora 600; corpo Inter;
   rótulos JetBrains Mono 500, 11 px, caixa alta, espaçamento 0.14em.
 - Ocupa 100% da viewport. Atmosfera: um cone de luz vindo do alto (degradê creme para âmbar
@@ -18,7 +18,7 @@ Aparência:
   âmbar suave no chêo, vinheta escura nas bordas e grêo de filme (ruído SVG estático, 9%).
 - 12 cartões 16:10, cantos 10 px, contorno interno de 1 px claro, sombra. Largura: 20% da tela
   (42% no celular), entre 120 e 300 px. Cada cartêo tem uma arte feita só em código: degradê
-  de duas cores da paleta (#E2A23B, #F2C76E, #C9821F, #f3efe7, #7cc4e8, #E86A4A, #b69cff) e um
+  de duas cores da paleta (#6C67BD, #F2C76E, #C9821F, #f3efe7, #7cc4e8, #E86A4A, #b69cff) e um
   motivo em SVG (círculos concêntricos, pontos, ondas, listras, órbita ou barras), a inicial
   do projeto gigante em Sora 800, o número e a categoria em mono, o nome em Sora 600.
 - Projetos (nome, frase): Ata, Filmarca, Cardshorts, Motion Lab, Arena da Capivara,

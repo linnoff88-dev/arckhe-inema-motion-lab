@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adesivo holográfico</title>
@@ -16,7 +17,7 @@
   })();
 </script>
 <style>
-  :root { --bg: #0b0b0d; --fg: #f3efe7; --fg-2: rgba(243,239,231,.55); --accent: #E2A23B; }
+  :root { --bg: #0b0b0d; --fg: #f3efe7; --fg-2: rgba(243,239,231,.55); --accent: #6C67BD; }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; }
   body { background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; }
@@ -127,13 +128,13 @@
     // capelo
     c.fillStyle = '#211a14'; rr(118, 92, 104, 34, 8); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(60, 88); c.lineTo(170, 46); c.lineTo(280, 88); c.lineTo(170, 128); c.closePath(); c.fillStyle = '#2a221b'; c.fill(); c.stroke();
-    c.strokeStyle = '#E2A23B'; c.lineWidth = 4; c.beginPath(); c.moveTo(170, 87); c.lineTo(262, 104); c.lineTo(266, 146); c.stroke();
-    c.fillStyle = '#E2A23B'; c.strokeStyle = INK; c.lineWidth = 3; rr(258, 142, 16, 24, 4); c.fill(); c.stroke();
-    c.fillStyle = '#E2A23B'; c.beginPath(); c.arc(170, 87, 7, 0, 7); c.fill(); c.lineWidth = 6;
+    c.strokeStyle = '#6C67BD'; c.lineWidth = 4; c.beginPath(); c.moveTo(170, 87); c.lineTo(262, 104); c.lineTo(266, 146); c.stroke();
+    c.fillStyle = '#6C67BD'; c.strokeStyle = INK; c.lineWidth = 3; rr(258, 142, 16, 24, 4); c.fill(); c.stroke();
+    c.fillStyle = '#6C67BD'; c.beginPath(); c.arc(170, 87, 7, 0, 7); c.fill(); c.lineWidth = 6;
     // faixa
     c.beginPath(); c.moveTo(48, 318); c.lineTo(30, 334); c.lineTo(48, 350); c.closePath(); c.fillStyle = '#b8801f'; c.fill(); c.stroke();
     c.beginPath(); c.moveTo(292, 318); c.lineTo(310, 334); c.lineTo(292, 350); c.closePath(); c.fill(); c.stroke();
-    rr(46, 304, 248, 56, 14); c.fillStyle = '#E2A23B'; c.fill(); c.stroke();
+    rr(46, 304, 248, 56, 14); c.fillStyle = '#6C67BD'; c.fill(); c.stroke();
     c.fillStyle = INK; c.font = '800 34px Sora, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText('ARCKHÉ', 170, 334);
   }
@@ -470,10 +471,10 @@
 <!-- Raio-X: ?motion=xray desenha contorno e etiqueta em tudo que se move -->
 <style>
   .xr-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-  .xr-box { position: absolute; left: 0; top: 0; border: 1.5px dashed #E2A23B; border-radius: 6px; }
+  .xr-box { position: absolute; left: 0; top: 0; border: 1.5px dashed #6C67BD; border-radius: 6px; }
   .xr-tag { position: absolute; left: -1.5px; bottom: 100%; margin-bottom: 3px; white-space: nowrap;
     font: 500 10px/1.25 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .03em;
-    color: #0b0b0d; background: #E2A23B; padding: 3px 6px; border-radius: 4px; }
+    color: #0b0b0d; background: #6C67BD; padding: 3px 6px; border-radius: 4px; }
   .xr-box.below .xr-tag { bottom: auto; top: 100%; margin: 3px 0 0; }
 </style>
 <script>

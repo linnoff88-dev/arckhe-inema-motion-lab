@@ -1,6 +1,6 @@
 # ARCKHÉ Motion Lab
 
-[![ARCKHÉ Motion Lab](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![ARCKHÉ Motion Lab](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-arckhe-motion-lab/arckhe-/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ ARCKHÉ Motion Lab enseña a pedirle animaciones de sitio a una IA (Claude, Code
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso, con las piezas en vivo): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso, con las piezas en vivo): **https://linnoff88-dev.github.io/arckhe-arckhe-motion-lab/arckhe-/guia/es/**
 
 ## Contenido
 

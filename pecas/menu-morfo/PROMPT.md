@@ -11,7 +11,7 @@ desliza e muda de largura e altura até caber o conteúdo novo, com uma setinha 
 
 Aparência:
 - Página #0b0b0d com duas manchas de luz grandes e desfocadas atrás de tudo: uma âmbar
-  (#E2A23B a 34% no centro, some até 66% do raio) no canto superior esquerdo e uma azul-ardósia
+  (#6C67BD a 34% no centro, some até 66% do raio) no canto superior esquerdo e uma azul-ardósia
   (#5c6ca0 a 28%) à direita, e uma trama de pontos #f3efe7 a 5% (4 px) por cima.
 - Fontes Google: Sora 700 (logo e título), Inter 400/500/600 (corpo), JetBrains Mono 500 (rótulos,
   11–12 px, caixa alta, espaçamento 0.14em, âmbar).

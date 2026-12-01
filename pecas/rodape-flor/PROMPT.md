@@ -11,7 +11,7 @@ inscrever, o jardim festeja e depois o campo se apaga sozinho, levando as flores
 
 Aparência:
 - Fundo #111114 com borda de cima #24242a e grêo de papel (ruído SVG estático, 7%). Texto
-  #f3efe7, texto secundário a 62%, acento âmbar #E2A23B.
+  #f3efe7, texto secundário a 62%, acento âmbar #6C67BD.
 - Tipografia (Google Fonts): título Sora 800; botêo Sora 600; corpo Inter; rótulos JetBrains
   Mono 500, 11 px, caixa alta.
 - Topo (cerca de 55% da altura), duas colunas: à esquerda o rótulo "Novidades · ARCKHÉ AI",

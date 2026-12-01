@@ -12,11 +12,11 @@ código, sem imagem externa.
 
 Aparência:
 - Fundo #0b0b0d com degradê radial até #111114. Palco em grade de três linhas: topo, miolo e rodapé.
-- Topo: marca "ARCKHÉ AI" em Sora 800 16 px, ".CLUB" em #E2A23B. Menu em Inter 500 14 px, cor #a69d90:
+- Topo: marca "ARCKHÉ AI" em Sora 800 16 px, ".CLUB" em #6C67BD. Menu em Inter 500 14 px, cor #a69d90:
   "Cursos", "Projetos (15)", "Comunidade". O topo quebra linha (flex-wrap): no celular o menu desce para a
   segunda linha, ocupa a largura toda e distribui os três itens, sem estourar 360 px.
 - Miolo no desktop: duas colunas. À esquerda, título em Sora 800, clamp(2,4rem, 6,2vw, 5,9rem), entrelinha
-  0,98, letras apertadas, três linhas: "Cursos que", "movem" (em #E2A23B, recuada 0,9em) e "pessoas.". Abaixo,
+  0,98, letras apertadas, três linhas: "Cursos que", "movem" (em #6C67BD, recuada 0,9em) e "pessoas.". Abaixo,
   uma linha de apoio em Inter #a69d90 com "15 projetos e cursos gratuitos" em creme. À direita, o acervo: painel
   #111114, borda de 1 px em creme a 8%, raio 12 px, brilho âmbar bem fraco no centro, overflow escondido.
   Rótulo "ACERVO" à esquerda e a dica "PASSE O MOUSE" em âmbar à direita, em JetBrains Mono 11 px caixa alta.
@@ -25,7 +25,7 @@ Aparência:
   "TOQUE PARA SOLTAR".
 - Cartões de 4:3 (desktop clamp(130 px, 16vw, 224 px); celular clamp(128 px, 40vw, 190 px)), raio 6 px, sombra
   quente. Arte em SVG feita em código, 5 formas × 3 paletas = 15 cartões, SÓ com cores da marca: âmbar
-  #E2A23B, âmbar escuro #c98a2a, creme #f3efe7 e marrons quentes de fundo. Formas: sol sobre colinas, grade de
+  #6C67BD, âmbar escuro #c98a2a, creme #f3efe7 e marrons quentes de fundo. Formas: sol sobre colinas, grade de
   pontos, anéis concêntricos, barras de gráfico, ondas. Número do cartêo no canto em JetBrains Mono.
 - Rodapé: linha de 1 px a 18% de creme. À esquerda, contador "07 / 15" em JetBrains Mono, dígitos rolando.
   À direita, "Projetos em destaque" em #a69d90.
@@ -57,7 +57,7 @@ Regras:
   da tela e com a aba oculta.
 - Animar só transform e opacity. A ampliaçêo usa FLIP: nasce com translaçêo e escala da posiçêo de origem e a
   mola leva à identidade.
-- Cartões sêo <button> reais, com aria-label e foco visível de 3 px em #E2A23B. Esc fecha a ampliaçêo.
+- Cartões sêo <button> reais, com aria-label e foco visível de 3 px em #6C67BD. Esc fecha a ampliaçêo.
 - Nunca capturar a rolagem: sem preventDefault em wheel ou touchmove e sem touch-action: none.
 - prefers-reduced-motion ou ?motion=off: sem rastro. Um leque estático de cinco cartões inclinados no centro
   do acervo; a ampliaçêo abre e fecha na hora.

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Navegaçêo com pulo</title>
@@ -18,7 +19,7 @@
 <style>
   :root {
     --bg: #0b0b0d; --surface: #111114; --fg: #f3efe7; --fg-2: rgba(243,239,231,.62);
-    --accent: #E2A23B; --ink: #0b0b0d; --line: #24242a;
+    --accent: #6C67BD; --ink: #0b0b0d; --line: #24242a;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; }
@@ -148,7 +149,7 @@
             <g id="eye"><ellipse cx="49" cy="20" rx="2.2" ry="2.4" fill="#17120f"/></g>
             <circle cx="49.7" cy="19.2" r=".7" fill="#fff4d6"/>
             <ellipse cx="59" cy="22.5" rx="1.2" ry=".9" fill="#2a1d14"/>
-            <path d="M37 31 Q44 37 52 33 L50 38 Q43 40 36 35 Z" fill="#E2A23B"/>
+            <path d="M37 31 Q44 37 52 33 L50 38 Q43 40 36 35 Z" fill="#6C67BD"/>
             <g id="arm"><rect x="-2.6" y="-1" width="5.2" height="14" rx="2.6" fill="#7a5232"/></g>
           </g>
         </svg>
@@ -476,10 +477,10 @@
 <!-- Raio-X: ?motion=xray desenha contorno e etiqueta em tudo que se move -->
 <style>
   .xr-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-  .xr-box { position: absolute; left: 0; top: 0; border: 1.5px dashed #E2A23B; border-radius: 6px; }
+  .xr-box { position: absolute; left: 0; top: 0; border: 1.5px dashed #6C67BD; border-radius: 6px; }
   .xr-tag { position: absolute; left: -1.5px; bottom: 100%; margin-bottom: 3px; white-space: nowrap;
     font: 500 10px/1.25 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .03em;
-    color: #0b0b0d; background: #E2A23B; padding: 3px 6px; border-radius: 4px; }
+    color: #0b0b0d; background: #6C67BD; padding: 3px 6px; border-radius: 4px; }
   .xr-box.below .xr-tag { bottom: auto; top: 100%; margin: 3px 0 0; }
 </style>
 <script>

@@ -12,7 +12,7 @@ entrando palavra por palavra e uma capivara chegando para acenar.
 
 Aparência:
 - Tudo escuro, do carregador à página: fundo #0b0b0d / #111114, texto #f3efe7, acento âmbar
-  #E2A23B. Nada de fundo claro.
+  #6C67BD. Nada de fundo claro.
 - Tipografia (Google Fonts): títulos Sora 800; corpo Inter 400/500; rótulos e contador
   JetBrains Mono 500.
 - Marca no centro (46% da altura), com 45% da altura da tela (no máximo 64% da largura):
@@ -20,7 +20,7 @@ Aparência:
   clip-rule evenodd. A marca é legível em TODO quadro: base cinza-escura #1b1a1f dentro do
   recorte e o mesmo desenho em traço creme fino (opacidade .55) por cima. Nunca deixe parte do
   logo sumir no preto do fundo.
-- Dentro do recorte, um "líquido" âmbar com borda em onda (duas ondas, #E2A23B na frente e
+- Dentro do recorte, um "líquido" âmbar com borda em onda (duas ondas, #6C67BD na frente e
   #C9821F atrás) que sobe conforme a carga.
 - Por fora, um anel de progresso âmbar feito de 12 arcos separados.
 - Abaixo da marca, a etapa em mono pequeno: "01 / 03 · cursos", "02 / 03 · lives",

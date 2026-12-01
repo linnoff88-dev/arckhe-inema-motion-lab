@@ -13,8 +13,8 @@ se ajusta ao tamanho dele, e o bloco acorda com uma mini-animaçêo que conta o 
 Aparência:
 - Fundo da página #0b0b0d com um brilho radial âmbar muito fraco (rgba(226,162,59,.07)) no canto
   superior esquerdo. Blocos em #111114, borda 1px rgba(243,239,231,.07), raio 18px.
-- Texto #f3efe7; texto secundário #f3efe7 a 62% de opacidade. Acento âmbar #E2A23B.
-  Sky #38bdf8 SÓ no link "ARCKHÉ AI" do cabeçalho.
+- Texto #f3efe7; texto secundário #f3efe7 a 62% de opacidade. Acento âmbar #6C67BD.
+  Sky #697B93 SÓ no link "ARCKHÉ AI" do cabeçalho.
 - Tipografia (Google Fonts): Sora 600/700 nos títulos (título da seçêo clamp(20px,3.2vw,34px);
   título do bloco clamp(14px,1.5vw,18px)), Inter 400/500 no corpo (clamp(11px,1.05vw,13.5px)),
   JetBrains Mono 500 nos rótulos (10–11px, caixa alta, espaçamento .14em, âmbar a 85%).
@@ -27,7 +27,7 @@ Aparência:
   mínima de 132px e a peça rola na vertical. Nunca rolagem horizontal (testar em 360px).
 - Cada bloco tem: rótulo mono no topo (ex.: "01 · CURSOS"), título, uma linha de descriçêo e uma
   área de "mini" à direita/abaixo com o desenho da mini-animaçêo em âmbar sobre fundo #16161a.
-- Moldura: retângulo arredondado de 2px #E2A23B (raio 18px) + halo externo âmbar desfocado
+- Moldura: retângulo arredondado de 2px #6C67BD (raio 18px) + halo externo âmbar desfocado
   (opacidade .55) + quatro cantos mais brilhantes (#ffd48a), desenhada 4px para fora do bloco (no vêo). Ela é UMA só e mora acima dos blocos,
   sem capturar o mouse (pointer-events: none).
 
