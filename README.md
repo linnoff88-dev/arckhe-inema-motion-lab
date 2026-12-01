@@ -87,4 +87,4 @@ node tools/gravar-videos.cjs 8850
 ## Créditos
 
 Prompts e código escritos do zero para o ARCKHÉ AI.
-Conteúdo aberto e gratuito do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-inema-motion-lab).
+Conteúdo aberto e gratuito do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-inema-motion-lab/guia/index.html).
