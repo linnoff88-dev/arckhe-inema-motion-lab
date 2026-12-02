@@ -15,9 +15,9 @@ Aparência:
     frase "Traga para a comunidade. A gente ajuda a transformar em projeto com IA." (Inter, 58%) e
     um botêo-pílula creme #f3efe7 com texto #17120f "Entrar na comunidade →" (Inter 600 16 px,
     16x26 px). À direita, três colunas de links finos (Inter 300 16 px, #8f8a82) com rótulos mono
-    âmbar: Aprender (Cursos, Trilhas, Vídeos), Participar (Lives, VIP, ARCKHÉ.PRO),
-    Ferramentas (Buscas, Kits, Áreas), apontando para ARCKHÉ AI, eventos.ARCKHÉ.pro,
-    buscas.ARCKHÉ AI e ARCKHÉ.pro.
+    âmbar: Aprender (Cursos, Trilhas, Vídeos), Participar (Lives, VIP, ARCKHÉ AI),
+    Ferramentas (Buscas, Kits, Áreas), apontando para ARCKHÉ AI, eventos.ARCKHÉ AI,
+    buscas.ARCKHÉ AI e ARCKHÉ AI.
   - Marca: "ARCKHÉ" em minúsculas, Sora 800, tamanho o menor entre 27vw e 33vh, espaçamento
     -0.05em, ponto final âmbar, centralizada e pousada no horizonte.
   - Planeta: círculo de 320vmax centrado, com o topo a 9vh + 48 px do fim da tela, quase preto,

@@ -6,7 +6,7 @@ Grade bento "O que tem no ARCKHÉ AI" com oito blocos de tamanhos diferentes: um
 
 ```text
 Construa uma seçêo "O que tem no ARCKHÉ AI" em grade bento com oito blocos (Cursos gratuitos, Guias
-de projeto, Eventos e lives, Buscas, Comunidade VIP, ARCKHÉ.PRO, Vídeos, Kits). A pessoa passa o mouse
+de projeto, Eventos e lives, Buscas, Comunidade VIP, ARCKHÉ AI, Vídeos, Kits). A pessoa passa o mouse
 (ou navega com Tab) pelos blocos; uma única moldura âmbar luminosa desliza com mola até o bloco ativo,
 se ajusta ao tamanho dele, e o bloco acorda com uma mini-animaçêo que conta o que ele oferece.
 
@@ -22,7 +22,7 @@ Aparência:
   abaixo, grade 4 colunas × 3 linhas, vêo 12px, ocupando todo o resto da altura da viewport
   (sem rolagem):
     Cursos gratuitos 2×2 (colunas 1–2, linhas 1–2) · Guias de projeto 1×1 · Eventos e lives 1×1 ·
-    Buscas 2×1 (colunas 3–4, linha 2) · Comunidade VIP · ARCKHÉ.PRO · Vídeos · Kits (1×1 cada, linha 3).
+    Buscas 2×1 (colunas 3–4, linha 2) · Comunidade VIP · ARCKHÉ AI · Vídeos · Kits (1×1 cada, linha 3).
 - Celular: 721px → 2 colunas (Cursos e Buscas ocupam 2); ≤ 400px → 1 coluna. Linhas com altura
   mínima de 132px e a peça rola na vertical. Nunca rolagem horizontal (testar em 360px).
 - Cada bloco tem: rótulo mono no topo (ex.: "01 · CURSOS"), título, uma linha de descriçêo e uma
@@ -53,14 +53,14 @@ Movimento:
      resultado deslizam da esquerda, 80 ms entre elas.
    - Comunidade VIP: quatro avatares se juntam numa fileira sobreposta (translateX), 70 ms entre eles,
      e um selo "VIP" dá um pop (escala 0.6→1).
-   - ARCKHÉ.PRO: o losango gira 90° e um brilho atravessa o selo "PRO" (translateX −120%→120%, 700 ms).
+   - ARCKHÉ AI: o losango gira 90° e um brilho atravessa o selo "PRO" (translateX −120%→120%, 700 ms).
    - Vídeos: o botêo play dá um pop (escala 1→1.18→1) e a linha do tempo enche em 1400 ms.
    - Kits: três cartas empilhadas abrem em leque (rotate −10°, 0°, +10° e translate), 380 ms.
 5. Repouso — sem alvo, a moldura fica invisível e todas as minis no estado inicial (número 0, barras
    vazias, campo vazio, cartas empilhadas). O bloco ativo fica com a borda interna um pouco mais clara.
 6. Modo demonstraçêo — ao carregar, um cursor fantasma (seta SVG branca com contorno escuro e sombra)
    aparece em 300 ms e passeia por oito paradas em um ciclo de 7,6 s: Cursos → Guias → Eventos →
-   Buscas → Kits → Vídeos → ARCKHÉ.PRO → Comunidade VIP → (volta a Cursos). Cada trecho: 380 ms de
+   Buscas → Kits → Vídeos → ARCKHÉ AI → Comunidade VIP → (volta a Cursos). Cada trecho: 380 ms de
    deslocamento com easing suave (ease-in-out) + 570 ms parado sobre o bloco. O fantasma pilota a
    moldura igual a um mouse real. No celular ele só visita os blocos visíveis na tela. A primeira
    interaçêo real (pointermove de verdade ou qualquer tecla) encerra a demonstraçêo: o fantasma some

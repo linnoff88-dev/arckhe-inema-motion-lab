@@ -14,7 +14,7 @@ Você constrói peças interativas (um `index.html` autocontido + um `PROMPT.md`
 - Um arquivo `index.html`, sem build, JS puro + CSS (Google Fonts permitido). Identidade ARCKHÉ:
   fundo escuro `#0b0b0d`/`#111114`, texto `#f3efe7`, acento âmbar `#6C67BD`, fontes Sora (títulos),
   Inter (corpo), JetBrains Mono (rótulos). Conteúdo sobre o ecossistema ARCKHÉ (ARCKHÉ AI, cursos gratuitos,
-  eventos/lives, buscas, comunidade VIP, ARCKHÉ.PRO, vídeos, kits) — textos curtos, sem travessêo (—), sem "incrível/revolucionário".
+  eventos/lives, buscas, comunidade VIP, ARCKHÉ AI, vídeos, kits) — textos curtos, sem travessêo (—), sem "incrível/revolucionário".
 - Um único `requestAnimationFrame`, pausado fora da tela (IntersectionObserver). Animar só transform/opacity.
 - Nunca capturar a rolagem da página. Acessível (button/a/input reais, foco visível, teclado = mouse).
 - `prefers-reduced-motion`: estado final parado.

@@ -19,8 +19,8 @@ Aparência:
   - Topo (~35% da altura): 4 colunas iguais (2×2 abaixo de 640px de largura). Cada coluna:
     rótulo mono "01 · CURSOS" em âmbar, link com título Sora 600 22px (17px no celular) e o domínio
     em mono 12px abaixo, e uma frase curta em Inter 14px a 60% (some abaixo de 420px).
-    Links: Cursos → https://ARCKHÉ AI · Eventos → https://eventos.ARCKHÉ.pro ·
-    Buscas → https://buscas.ARCKHÉ AI · PRO → https://ARCKHÉ.pro.
+    Links: Cursos → https://ARCKHÉ AI · Eventos → https://eventos.ARCKHÉ AI ·
+    Buscas → https://buscas.ARCKHÉ AI → https://ARCKHÉ AI.
   - Meio (o resto): área livre onde as letras vivem. O chêo é uma linha 2px âmbar a 35% logo acima
     da barra inferior, com o rótulo mono "CHêO · ARRASTE AS LETRAS" a 40%.
   - Barra inferior (~56px, pode quebrar em 2 linhas no celular): à esquerda
