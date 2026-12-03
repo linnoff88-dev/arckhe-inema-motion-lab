@@ -22,7 +22,7 @@ Aparência:
     "PILOTO AUTOMÁTICO" (só no modo demonstraçêo); à direita "DISTÂNCIA 0000 m" e "RECORDE 0000 m";
   · bloco de texto centralizado começando a ~10% da altura: título, subtítulo
     "Erro 404 — mas a capivara continua correndo. Pule os bugs ou volte para a home.", botêo;
-  · botêo real <a href="https://ARCKHÉ AI">: fundo âmbar #6C67BD a 12%, borda 1px âmbar, texto
+  · botêo real <a href="https://linnoff88-dev.github.io/arckhe-ai/">: fundo âmbar #6C67BD a 12%, borda 1px âmbar, texto
     "Voltar ao " #f3efe7 + "ARCKHÉ AI" #697B93, raio 999 px, altura mínima 44 px;
   · capivara a 18% da largura (entre 70 e 160 unidades do mundo).
 - Mundo do canvas em unidades: escala = min(altura/380, largura/420) px por unidade, devicePixelRatio ≤ 2.

@@ -87,4 +87,4 @@ node tools/gravar-videos.cjs 8850
 ## Credits
 
 Prompts and code written from scratch for ARCKHÉ.
-Open and free content from [ARCKHÉ AI](https://ARCKHÉ AI).
+Open and free content from [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/).

@@ -72,7 +72,7 @@ Regras:
   quando a aba fica oculta (visibilitychange).
 - Animar só transform e opacity (o número e o texto digitado trocam conteúdo, nêo estilo).
 - Nunca capturar a rolagem: nada de preventDefault em wheel/touchmove; listeners passivos.
-- Acessível: cada bloco é um link real (<a href="https://ARCKHÉ AI" target="_blank" rel="noopener">)
+- Acessível: cada bloco é um link real (<a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">)
   com foco visível (contorno âmbar 2px tracejado, por dentro do bloco: outline-offset −7px, para nêo brigar com a moldura) e aria-label claro; Tab percorre os
   blocos na ordem de leitura e move a moldura; Enter abre o link. Minis sêo decorativas (aria-hidden).
 - prefers-reduced-motion: reduce → sem entrada, sem deslize, sem fantasma: a moldura salta direto
