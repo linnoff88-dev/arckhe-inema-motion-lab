@@ -370,10 +370,10 @@
   // ---------- estado ----------
   var night = root.getAttribute('data-theme') === 'night';
   var p = night ? 1 : 0;            // 0 dia, 1 noite
-  var dirNight = night;             // direçêo da última troca
+  var dirNight = night;             // direção da última troca
   var W_DUR = 1800, P_DUR = 2200;
   var wFrom = night ? 180 : 0, wTo = wFrom, wT = 1; // progresso 0..1
-  var clock = 0;                    // ms de animaçêo acumulados (pausa junto com o loop)
+  var clock = 0;                    // ms de animação acumulados (pausa junto com o loop)
 
   function reduce() { return mqReduce.matches; }
 
@@ -466,7 +466,7 @@
     }
   }
 
-  // ---------- modo demonstraçêo ----------
+  // ---------- modo demonstração ----------
   var CYCLE = 7600, CLICK1 = 1000, CLICK2 = 4600;
   var demoOn = !reduce() || demoParam;
   var demoE = 0, demoOffset = 0, demoFade = 1, demoStopping = false, lastC = -1, ringT = 1e9;

@@ -1,6 +1,6 @@
 # ARCKHÉ Motion Lab
 
-[![ARCKHÉ Motion Lab](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-arckhe-motion-lab/arckhe-/guia/en/)
+[![ARCKHÉ Motion Lab](https://linnoff88-dev.github.io/arckhe-motion-lab/guia/)](https://linnoff88-dev.github.io/arckhe-motion-lab/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ ARCKHÉ Motion Lab teaches you how to ask an AI (Claude, Codex or another one) f
 
 ## 📖 How-to guide
 
-Full guide (landing + step by step, with the pieces live): **https://linnoff88-dev.github.io/arckhe-arckhe-motion-lab/arckhe-/guia/en/**
+Full guide (landing + step by step, with the pieces live): **https://linnoff88-dev.github.io/arckhe-motion-lab/guia/en/**
 
 ## Contents
 
@@ -41,7 +41,7 @@ Each piece has `index.html` and `PROMPT.md`, and accepts `?demo=1` (continuous d
 
 | Piece | Link |
 |---|---|
-| ARCKHÉ footer with physics | [`pecas/rodape-ARCKHÉ/`](pecas/rodape-ARCKHÉ/index.html) |
+| ARCKHÉ footer with physics | [`pecas/rodape-ARCKHÉ/`](https://linnoff88-dev.github.io/arckhe-motion-lab/) |
 | Curtain footer | [`pecas/rodape-cortina/`](pecas/rodape-cortina/index.html) |
 | Flower footer | [`pecas/rodape-flor/`](pecas/rodape-flor/index.html) |
 | Map footer | [`pecas/rodape-mapa/`](pecas/rodape-mapa/index.html) |

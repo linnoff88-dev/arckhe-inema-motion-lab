@@ -304,7 +304,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
       a.addEventListener('focus', function () { definirMenu(i, 'VAI →'); a.classList.add('vai'); });
       a.addEventListener('blur', function () { definirMenu(i, menuTexto(i)); a.classList.remove('vai'); });
     });
-    /* estado inicial, sem animaçêo */
+    /* estado inicial, sem animação */
     iniciarTextos();
     tiles.forEach(function (t) { if (!t.anim) finalizar(t, t.atual); });
     atualizarLampadas();
@@ -367,7 +367,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
     });
   }
 
-  /* ---------- simulaçêo: relógio, status e avisos ---------- */
+  /* ---------- simulação: relógio, status e avisos ---------- */
   function avancarAviso() {
     avisoIdx = (avisoIdx + 1) % AVISOS.length;
     aplicarLinha(faixaTiles, pad(AVISOS[avisoIdx], 26), 0);

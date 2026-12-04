@@ -70,7 +70,7 @@
   /* ---------- meio: área das letras ---------- */
   .meio { flex: 1 1 auto; min-height: 140px; }
 
-  /* ---------- barra inferior (o chêo fica no topo dela) ---------- */
+  /* ---------- barra inferior (o chão fica no topo dela) ---------- */
   .barra {
     position: relative; flex: none;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
@@ -256,7 +256,7 @@
 
   let corpos = [];             // corpos das letras
   let noMundo = [];            // já soltos?
-  let simT = 0;                // relógio da simulaçêo (ms), pausa junto com o loop
+  let simT = 0;                // relógio da simulação (ms), pausa junto com o loop
   let dropInicio = 0;
   const pegas = new Map();     // id -> {i, ox, oy, tx, ty, amostras}
   let volta = [];              // entradas de "arrumar"
@@ -273,7 +273,7 @@
     const meioY = (floorY + ceuY) / 2;
     const opt = { isStatic: true, friction: 0.6, restitution: 0.2 };
     Composite.add(engine.world, [
-      Bodies.rectangle(W / 2, floorY + WALL / 2, W + 2 * WALL, WALL, opt),            // chêo
+      Bodies.rectangle(W / 2, floorY + WALL / 2, W + 2 * WALL, WALL, opt),            // chão
       teto = Bodies.rectangle(W / 2, assentado ? -WALL / 2 : ceuY - WALL / 2, W + 2 * WALL, WALL, opt), // teto invisível
       Bodies.rectangle(-WALL / 2, meioY, WALL, altura, opt),                          // parede esq.
       Bodies.rectangle(W + WALL / 2, meioY, WALL, altura, opt)                        // parede dir.
@@ -378,7 +378,7 @@
     });
   }
 
-  /* ===== proteçêo: nada escapa ===== */
+  /* ===== proteção: nada escapa ===== */
   function guarda() {
     corpos.forEach((b, i) => {
       if (!noMundo[i]) return;
@@ -394,7 +394,7 @@
     });
   }
 
-  /* ===== modo demonstraçêo (cursor fantasma) ===== */
+  /* ===== modo demonstração (cursor fantasma) ===== */
   let demoLigado = true;
   const G = { x: 0, y: 0, esc: 1 };
   const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
@@ -482,7 +482,7 @@
     el.addEventListener('pointerup', fim);
     el.addEventListener('pointercancel', fim);
     el.addEventListener('lostpointercapture', fim);
-    // Enter/Espaço geram click com detail 0 (teclado); clique de mouse nêo pula
+    // Enter/Espaço geram click com detail 0 (teclado); clique de mouse não pula
     el.addEventListener('click', e => { if (e.detail === 0) pulinho(i); });
   });
   btnArrumar.addEventListener('click', arrumar);

@@ -1,6 +1,6 @@
 # ARCKHÉ AI Motion Lab
 
-[![ARCKHÉ AI Motion Lab](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-arckhe-motion-lab/arckhe-motion-lab/guia/)
+[![ARCKHÉ AI Motion Lab](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-motion-lab/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ O ARCKHÉ AI Motion Lab ensina a pedir animações de site para uma IA (Claude, 
 
 ## 📖 Guia de uso
 
-Guia completo (landing + passo a passo, com as peças ao vivo): **https://linnoff88-dev.github.io/arckhe-arckhe-motion-lab/arckhe-motion-lab/guia/**
+Guia completo (landing + passo a passo, com as peças ao vivo): **https://linnoff88-dev.github.io/arckhe-motion-lab/guia/**
 
 ## Conteúdo
 
@@ -41,7 +41,7 @@ Cada peça tem `index.html` e `PROMPT.md`, e aceita `?demo=1` (demonstração co
 
 | Peça | Link |
 |---|---|
-| Rodapé ARCKHÉ AI com física | [`pecas/rodape-arckhe/`](pecas/rodape-arckhe/index.html) |
+| Rodapé ARCKHÉ AI com física | [`pecas/rodape-arckhe/`](https://linnoff88-dev.github.io/arckhe-motion-lab/) |
 | Rodapé cortina | [`pecas/rodape-cortina/`](pecas/rodape-cortina/index.html) |
 | Rodapé flor | [`pecas/rodape-flor/`](pecas/rodape-flor/index.html) |
 | Rodapé mapa | [`pecas/rodape-mapa/`](pecas/rodape-mapa/index.html) |
@@ -87,4 +87,4 @@ node tools/gravar-videos.cjs 8850
 ## Créditos
 
 Prompts e código escritos do zero para o ARCKHÉ AI.
-Conteúdo aberto e gratuito do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-inema-motion-lab/guia/index.html).
+Conteúdo aberto e gratuito do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-motion-lab/guia/index.html).

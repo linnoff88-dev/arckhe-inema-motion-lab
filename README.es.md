@@ -1,6 +1,6 @@
 # ARCKHÉ Motion Lab
 
-[![ARCKHÉ Motion Lab](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-arckhe-motion-lab/arckhe-/guia/es/)
+[![ARCKHÉ Motion Lab](https://linnoff88-dev.github.io/arckhe-motion-lab/guia/)](https://linnoff88-dev.github.io/arckhe-motion-lab/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ ARCKHÉ Motion Lab enseña a pedirle animaciones de sitio a una IA (Claude, Code
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso, con las piezas en vivo): **https://linnoff88-dev.github.io/arckhe-arckhe-motion-lab/arckhe-/guia/es/**
+Guía completa (landing + paso a paso, con las piezas en vivo): **https://linnoff88-dev.github.io/arckhe-motion-lab/guia/es/**
 
 ## Contenido
 
@@ -41,7 +41,7 @@ Cada pieza tiene `index.html` y `PROMPT.md`, y acepta `?demo=1` (demostración c
 
 | Pieza | Enlace |
 |---|---|
-| Pie de página ARCKHÉ con física | [`pecas/rodape-ARCKHÉ/`](pecas/rodape-ARCKHÉ/index.html) |
+| Pie de página ARCKHÉ con física | [`pecas/rodape-ARCKHÉ/`](https://linnoff88-dev.github.io/arckhe-motion-lab/) |
 | Pie de página cortina | [`pecas/rodape-cortina/`](pecas/rodape-cortina/index.html) |
 | Pie de página flor | [`pecas/rodape-flor/`](pecas/rodape-flor/index.html) |
 | Pie de página mapa | [`pecas/rodape-mapa/`](pecas/rodape-mapa/index.html) |
