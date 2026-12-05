@@ -1,229 +1,40 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menu que se transforma</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-<script>
-  // ?demo=1 demonstração contínua · ?motion=off parado no estado final · ?motion=xray raio-X
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Menu que se transforma</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script> // ?demo=1 demonstração contínua · ?motion=off parado no estado final · ?motion=xray raio-X
   (function () {
     var q = location.search, m = (q.match(/[?&]motion=([a-z]+)/) || [])[1] || '';
     window.MOTION = { demo: /[?&]demo=1\b/.test(q), off: m === 'off', xray: m === 'xray' };
     if (MOTION.off) document.documentElement.classList.add('motion-off');
-  })();
-</script>
-<style>
-  :root {
-    --bg: #0b0b0d; --surface: #111114; --fg: #f3efe7; --fg-2: rgba(243,239,231,.6);
-    --accent: #6C67BD; --ink: #0b0b0d;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; }
-  body { background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; }
-  a { color: inherit; text-decoration: none; }
-
-  main { position: relative; height: 100vh; height: 100dvh; width: 100%; overflow: hidden; isolation: isolate; }
-
-  /* manchas de luz atrás do vidro */
-  .blob { position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; will-change: transform; }
-  .blob.a { width: 62vmax; height: 62vmax; left: -6vmax; top: -24vmax; background: radial-gradient(circle, rgba(226,162,59,.34), rgba(226,162,59,0) 66%); }
-  .blob.b { width: 56vmax; height: 56vmax; right: -14vmax; top: -6vmax; background: radial-gradient(circle, rgba(92,108,160,.28), rgba(92,108,160,0) 66%); }
-  .grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
-    background-image: radial-gradient(rgba(243,239,231,.05) 1px, transparent 1px); background-size: 4px 4px; }
-
-  /* ---------- topo ---------- */
-  header {
-    position: relative; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-    gap: 16px; padding: 22px clamp(16px, 4vw, 48px);
-  }
-  .logo { font-family: Sora, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -.02em; justify-self: start; }
-  .logo span { color: var(--accent); }
-  .menu {
-    position: relative; display: flex; gap: 2px; padding: 5px;
-    background: rgba(24,24,28,.55); border: 1px solid rgba(243,239,231,.1); border-radius: 999px;
-    -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
-  }
-  .item {
-    position: relative; z-index: 1; appearance: none; border: 0; background: transparent; color: var(--fg);
-    font: 500 14.5px/1 Inter, system-ui, sans-serif; padding: 10px 16px; border-radius: 999px; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-  }
-  .item svg { width: 10px; height: 10px; opacity: .55; transition: transform 200ms ease; }
-  .item[aria-expanded="true"] svg { transform: rotate(180deg); opacity: .9; }
-  .item:focus-visible, .actions a:focus-visible, .content a:focus-visible, .hero a:focus-visible {
-    outline: 3px solid var(--accent); outline-offset: 2px;
-  }
-  .hl { position: absolute; left: 0; top: 5px; width: 100px; border-radius: 999px; background: rgba(243,239,231,.09);
-    transform-origin: 0 0; opacity: 0; pointer-events: none; will-change: transform, opacity; }
-  .actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
-  .actions .ghost-link { font-size: 14.5px; font-weight: 500; padding: 10px 12px; border-radius: 999px; color: var(--fg-2); }
-  .actions .ghost-link:hover { color: var(--fg); }
-  .cta { background: var(--accent); color: var(--ink); font-weight: 600; font-size: 14.5px; padding: 11px 18px; border-radius: 999px; white-space: nowrap; }
-  .cta:hover { background: #f0b552; }
-
-  /* ---------- painel único que se transforma ---------- */
-  .panel { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; opacity: 0; transform-origin: 0 0; }
-  .panel.live { pointer-events: auto; }
-  .shadow { position: absolute; left: 0; top: 0; border-radius: 18px; transform-origin: 0 0;
-    box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 8px 20px rgba(0,0,0,.35); pointer-events: none; }
-  .clip { position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 18px; }
-  .glass {
-    position: absolute; inset: 0; border-radius: 18px;
-    background: linear-gradient(180deg, #1f1f25, #121216);
-    box-shadow: inset -1px -1px 0 rgba(243,239,231,.08);
-  }
-  .edge { position: absolute; left: 0; top: 0; border-radius: 18px; box-shadow: inset 1px 1px 0 rgba(243,239,231,.12); pointer-events: none; }
-  .stack { position: absolute; left: 0; top: 0; }
-  .caret { position: absolute; left: 0; top: -6px; width: 13px; height: 13px; border-radius: 3px 0 0 0;
-    background: rgba(40,40,46,.96); box-shadow: inset 1px 1px 0 rgba(243,239,231,.12); }
-  .content { position: absolute; left: 0; top: 0; padding: 18px; opacity: 0; }
-  .content.on { opacity: 1; }
-
-  .content .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
-  .content .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .content .list { display: grid; gap: 2px; }
-  .link { display: flex; gap: 12px; align-items: flex-start; padding: 10px; border-radius: 12px; }
-  .link:hover { background: rgba(243,239,231,.06); }
-  .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-    background: rgba(226,162,59,.12); border: 1px solid rgba(226,162,59,.28); }
-  .ic svg { width: 17px; height: 17px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .link b { display: block; font-weight: 600; font-size: 14.5px; }
-  .link small { display: block; color: var(--fg-2); font-size: 13px; line-height: 1.4; margin-top: 3px; }
-  .kicker { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); padding: 2px 10px 10px; }
-  .tile { display: block; padding: 14px; border-radius: 14px; background: rgba(243,239,231,.04); border: 1px solid rgba(243,239,231,.07); }
-  .tile:hover { background: rgba(243,239,231,.08); }
-  .tile b { display: block; margin-top: 12px; font-weight: 600; font-size: 14.5px; }
-  .tile small { display: block; color: var(--fg-2); font-size: 13px; line-height: 1.4; margin-top: 4px; }
-  .split { display: grid; grid-template-columns: 1fr 190px; gap: 10px; }
-  .card { display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border-radius: 14px;
-    background: linear-gradient(160deg, rgba(226,162,59,.3), rgba(226,162,59,.06)); border: 1px solid rgba(226,162,59,.35); }
-  .card b { font-family: Sora, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.2; }
-  .card small { color: var(--fg-2); font-size: 13px; margin-top: 6px; display: block; }
-  .card span { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .12em; color: var(--accent); margin-top: 14px; }
-
-  /* ---------- herói ---------- */
-  .hero { position: relative; z-index: 1; text-align: center; padding: clamp(60px, 15vh, 150px) 16px 0; }
-  .label { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-  h1 {
-    margin: 18px auto 0; max-width: 11em; font-family: Sora, sans-serif; font-weight: 700;
-    font-size: clamp(2.6rem, 8.4vw, 6.6rem); line-height: .98; letter-spacing: -.055em;
-    background: linear-gradient(180deg, #f3efe7 30%, #8d877d); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .lead { margin: 22px auto 0; max-width: 32em; color: var(--fg-2); font-size: clamp(1rem, 1.9vw, 1.18rem); line-height: 1.55; }
-
-  /* cursor fantasma */
-  .ghost { position: fixed; left: 0; top: 0; width: 30px; height: 30px; pointer-events: none; z-index: 20; opacity: 0; will-change: transform, opacity; }
-  .ghost svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
-
-  @media (max-width: 860px) {
-    header { grid-template-columns: 1fr auto; row-gap: 14px; padding: 16px; }
-    .menu { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
-    .actions { grid-column: 2; grid-row: 1; }
-  }
-  @media (max-width: 460px) {
-    .actions .ghost-link { display: none; }
-    .item { font-size: 12.5px; padding: 9px 7.5px; gap: 4px; }
-    .menu { gap: 0; }
-    .item svg { display: none; }
-    .menu { padding: 4px; }
-    .hl { top: 4px; }
-    .cta { padding: 10px 14px; font-size: 13.5px; }
-    .content { padding: 10px; }
-    .content .grid2, .content .grid3, .split { grid-template-columns: 1fr; }
-    .tile { display: flex; gap: 12px; align-items: center; padding: 10px; }
-    .tile b { margin-top: 0; }
-    .card span { margin-top: 8px; }
-    .link { padding: 8px; }
-    .hide-sm { display: none !important; }
-  }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-  .motion-off *, .motion-off *::before, .motion-off *::after { transition: none !important; }
-</style>
-</head>
-<body>
-<main id="piece">
-  <div class="blob a" id="blobA" aria-hidden="true" data-xray="luz âmbar · deriva devagar para o vidro ter o que desfocar" data-xray-tool="code"></div>
-  <div class="blob b" id="blobB" aria-hidden="true" data-xray="luz azul · deriva no sentido oposto da âmbar" data-xray-tool="code"></div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header>
-    <a class="logo" href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ<span>.CLUB</span></a>
-    <nav class="menu" id="menu" aria-label="Menu principal">
-      <span class="hl" id="hl" aria-hidden="true" data-xray="realce · desliza sob o item em mola (rigidez 420)" data-xray-tool="code"></span>
-      <button class="item" type="button" aria-expanded="false" aria-controls="panel">Cursos<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      <button class="item" type="button" aria-expanded="false" aria-controls="panel">Eventos<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      <button class="item" type="button" aria-expanded="false" aria-controls="panel">Comunidade<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      <button class="item" type="button" aria-expanded="false" aria-controls="panel">Ferramentas<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-    </nav>
-    <div class="actions">
-      <a class="ghost-link" href="https://linnoff88-dev.github.io/arckhe-ai/">Entrar</a>
-      <a class="cta" href="https://linnoff88-dev.github.io/arckhe-ai/">Comece grátis</a>
-    </div>
-  </header>
-
-  <div class="panel" id="panel" role="region" aria-label="Submenu">
-    <div class="shadow" id="shadow" data-xray="painel único · posição, largura e altura em mola (260/28), recortado por 4 cantos" data-xray-tool="code"></div>
-    <div class="clip first" id="c1"><div class="clip" id="c2"><div class="clip" id="c3"><div class="clip" id="c4">
-      <div class="glass"></div>
-      <div class="edge" id="edge"></div>
-      <div class="stack" id="stack">
-        <div class="content" data-w="560">
-          <div class="kicker">Aprender</div>
-          <div class="grid2">
-            <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V6l8-3 8 3v13l-8-3z"/><path d="M12 3v13"/></svg></span><span><b>Trilhas para começar</b><small>Do zero ao primeiro projeto com IA.</small></span></a>
-            <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span><b>Aulas de 15 minutos</b><small>Um passo por vez, com imagem em cada um.</small></span></a>
-            <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></span><span><b>Em três idiomas</b><small>Português, inglês e espanhol.</small></span></a>
-            <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></span><span><b>Novos da semana</b><small>O que acabou de entrar no clube.</small></span></a>
-          </div>
-        </div>
-        <div class="content" data-w="330">
-          <div class="kicker">Ao vivo</div>
-          <div class="list">
-            <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span><b>Lives da semana</b><small>Agenda e link para entrar.</small></span></a>
-            <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span><b>Áreas temáticas</b><small>Agentes, vídeo, gestão e mais.</small></span></a>
-            <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9l5 3-5 3z"/></svg></span><span><b>Gravações</b><small>Perdeu ao vivo? Assista depois.</small></span></a>
-          </div>
-        </div>
-        <div class="content" data-w="500">
-          <div class="kicker">Juntos</div>
-          <div class="split">
-            <div class="list">
-              <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c1-3.5 3.4-5 6-5s5 1.5 6 5M15 15c2.6-.4 4.6.8 5.5 3.5"/></svg></span><span><b>Comunidade VIP</b><small>Grupo fechado no Telegram.</small></span></a>
-              <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.2-3 7.5-7 9-4-1.5-7-4.8-7-9V7z"/></svg></span><span><b>ARCKHÉ AI</b><small>Conteúdo avançado e projetos.</small></span></a>
-            </div>
-            <a class="card" href="https://linnoff88-dev.github.io/arckhe-ai/"><div><b>Tire dúvidas com quem já fez.</b><small>Pergunte, mostre o seu projeto, ajude alguém.</small></div><span>ENTRAR →</span></a>
-          </div>
-        </div>
-        <div class="content" data-w="620">
-          <div class="kicker">Ferramentas</div>
-          <div class="grid3">
-            <a class="tile" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span><b>Buscas</b><small>Ache aulas e guias em segundos.</small></span></a>
-            <a class="tile" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8M12 12v8"/></svg></span><span><b>Kits prontos</b><small>Baixe, rode e adapte.</small></span></a>
-            <a class="tile" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span><b>Vídeos</b><small>Explicações curtas e diretas.</small></span></a>
-          </div>
-        </div>
-      </div>
-    </div></div></div></div>
-    <div class="caret" id="caret" aria-hidden="true" data-xray="setinha · segue o item em mola 260/28" data-xray-tool="code"></div>
-  </div>
-
-  <section class="hero">
-    <div class="label">Aberto e gratuito</div>
-    <h1>Aprenda IA no seu ritmo.</h1>
-    <p class="lead">Cursos, lives e uma comunidade para quem quer usar inteligência artificial de verdade no dia a dia.</p>
-  </section>
-</main>
-
-<div class="ghost" id="ghost" aria-hidden="true">
-  <svg viewBox="0 0 24 24"><path d="M3 2 L3 19.5 L7.6 15.4 L10.7 22 L13.8 20.6 L10.8 14.2 L17 14 Z" fill="#fffaf0" stroke="#17120f" stroke-width="1.5" stroke-linejoin="round"/></svg>
-</div>
-
-<script>
-(function () {
+  })(); </script> <style>:root{--bg:#0b0b0d;--surface:#111114;--fg:#f3efe7;--fg-2:rgba(243,239,231,.6);--accent:#6C67BD;--ink:#0b0b0d}*,::after,::before{box-sizing:border-box}body,html{margin:0;height:100%;overflow:hidden}body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}a{color:inherit;text-decoration:none}main{position:relative;height:100vh;height:100dvh;width:100%;overflow:hidden;isolation:isolate}.blob{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;will-change:transform}.blob.a{width:62vmax;height:62vmax;left:-6vmax;top:-24vmax;background:radial-gradient(circle,rgba(108,103,189,.34),rgba(108,103,189,0) 66%)}.blob.b{width:56vmax;height:56vmax;right:-14vmax;top:-6vmax;background:radial-gradient(circle,rgba(92,108,160,.28),rgba(92,108,160,0) 66%)}.grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(243,239,231,.05) 1px,transparent 1px);background-size:4px 4px}header{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:22px clamp(16px,4vw,48px)}.logo{font-family:Sora,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.02em;justify-self:start}.logo span{color:var(--accent)}.menu{position:relative;display:flex;gap:2px;padding:5px;background:rgba(24,24,28,.55);border:1px solid rgba(243,239,231,.1);border-radius:999px;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}.item{position:relative;z-index:1;appearance:none;border:0;background:0 0;color:var(--fg);font:500 14.5px/1 Inter,system-ui,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.item svg{width:10px;height:10px;opacity:.55;transition:transform .2s ease}.item[aria-expanded=true] svg{transform:rotate(180deg);opacity:.9}.actions a:focus-visible,.content a:focus-visible,.hero a:focus-visible,.item:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.hl{position:absolute;left:0;top:5px;width:100px;border-radius:999px;background:rgba(243,239,231,.09);transform-origin:0 0;opacity:0;pointer-events:none;will-change:transform,opacity}.actions{justify-self:end;display:flex;align-items:center;gap:8px}.actions .ghost-link{font-size:14.5px;font-weight:500;padding:10px 12px;border-radius:999px;color:var(--fg-2)}.actions .ghost-link:hover{color:var(--fg)}.cta{background:var(--accent);color:var(--ink);font-weight:600;font-size:14.5px;padding:11px 18px;border-radius:999px;white-space:nowrap}.cta:hover{background:#f0b552}.panel{position:absolute;left:0;top:0;z-index:6;pointer-events:none;opacity:0;transform-origin:0 0}.panel.live{pointer-events:auto}.shadow{position:absolute;left:0;top:0;border-radius:18px;transform-origin:0 0;box-shadow:0 30px 70px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.35);pointer-events:none}.clip{position:absolute;left:0;top:0;overflow:hidden;border-radius:18px}.glass{position:absolute;inset:0;border-radius:18px;background:linear-gradient(180deg,#1f1f25,#121216);box-shadow:inset -1px -1px 0 rgba(243,239,231,.08)}.edge{position:absolute;left:0;top:0;border-radius:18px;box-shadow:inset 1px 1px 0 rgba(243,239,231,.12);pointer-events:none}.stack{position:absolute;left:0;top:0}.caret{position:absolute;left:0;top:-6px;width:13px;height:13px;border-radius:3px 0 0 0;background:rgba(40,40,46,.96);box-shadow:inset 1px 1px 0 rgba(243,239,231,.12)}.content{position:absolute;left:0;top:0;padding:18px;opacity:0}.content.on{opacity:1}.content .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}.content .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.content .list{display:grid;gap:2px}.link{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:12px}.link:hover{background:rgba(243,239,231,.06)}.ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(108,103,189,.12);border:1px solid rgba(108,103,189,.28)}.ic svg{width:17px;height:17px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.link b{display:block;font-weight:600;font-size:14.5px}.link small{display:block;color:var(--fg-2);font-size:13px;line-height:1.4;margin-top:3px}.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:2px 10px 10px}.tile{display:block;padding:14px;border-radius:14px;background:rgba(243,239,231,.04);border:1px solid rgba(243,239,231,.07)}.tile:hover{background:rgba(243,239,231,.08)}.tile b{display:block;margin-top:12px;font-weight:600;font-size:14.5px}.tile small{display:block;color:var(--fg-2);font-size:13px;line-height:1.4;margin-top:4px}.split{display:grid;grid-template-columns:1fr 190px;gap:10px}.card{display:flex;flex-direction:column;justify-content:space-between;padding:16px;border-radius:14px;background:linear-gradient(160deg,rgba(108,103,189,.3),rgba(108,103,189,.06));border:1px solid rgba(108,103,189,.35)}.card b{font-family:Sora,sans-serif;font-weight:600;font-size:17px;line-height:1.2}.card small{color:var(--fg-2);font-size:13px;margin-top:6px;display:block}.card span{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--accent);margin-top:14px}.hero{position:relative;z-index:1;text-align:center;padding:clamp(60px,15vh,150px) 16px 0}.label{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}h1{margin:18px auto 0;max-width:11em;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(2.6rem, 8.4vw, 6.6rem);line-height:.98;letter-spacing:-.055em;background:linear-gradient(180deg,#f3efe7 30%,#8d877d);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{margin:22px auto 0;max-width:32em;color:var(--fg-2);font-size:clamp(1rem, 1.9vw, 1.18rem);line-height:1.55}.ghost{position:fixed;left:0;top:0;width:30px;height:30px;pointer-events:none;z-index:20;opacity:0;will-change:transform,opacity}.ghost svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}@media (max-width:860px){header{grid-template-columns:1fr auto;row-gap:14px;padding:16px}.menu{grid-column:1/-1;grid-row:2;justify-self:center}.actions{grid-column:2;grid-row:1}}@media (max-width:460px){.actions .ghost-link{display:none}.item{font-size:12.5px;padding:9px 7.5px;gap:4px}.menu{gap:0}.item svg{display:none}.menu{padding:4px}.hl{top:4px}.cta{padding:10px 14px;font-size:13.5px}.content{padding:10px}.content .grid2,.content .grid3,.split{grid-template-columns:1fr}.tile{display:flex;gap:12px;align-items:center;padding:10px}.tile b{margin-top:0}.card span{margin-top:8px}.link{padding:8px}.hide-sm{display:none!important}}@media (prefers-reduced-motion:reduce){*,::after,::before{transition:none!important}}.motion-off *,.motion-off ::after,.motion-off ::before{transition:none!important}</style> </head> <body> <main id="piece"> <div class="blob a" id="blobA" aria-hidden="true" data-xray="luz âmbar · deriva devagar para o vidro ter o que desfocar" data-xray-tool="code"></div> <div class="blob b" id="blobB" aria-hidden="true" data-xray="luz azul · deriva no sentido oposto da âmbar" data-xray-tool="code"></div> <div class="grain" aria-hidden="true"></div> <header> <a class="logo" href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ<span>.CLUB</span></a> <nav class="menu" id="menu" aria-label="Menu principal"> <span class="hl" id="hl" aria-hidden="true" data-xray="realce · desliza sob o item em mola (rigidez 420)" data-xray-tool="code"></span> <button class="item" type="button" aria-expanded="false" aria-controls="panel">Cursos<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button> <button class="item" type="button" aria-expanded="false" aria-controls="panel">Eventos<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button> <button class="item" type="button" aria-expanded="false" aria-controls="panel">Comunidade<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button> <button class="item" type="button" aria-expanded="false" aria-controls="panel">Ferramentas<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button> </nav> <div class="actions"> <a class="ghost-link" href="https://linnoff88-dev.github.io/arckhe-ai/">Entrar</a> <a class="cta" href="https://linnoff88-dev.github.io/arckhe-ai/">Comece grátis</a> </div> </header> <div class="panel" id="panel" role="region" aria-label="Submenu"> <div class="shadow" id="shadow" data-xray="painel único · posição, largura e altura em mola (260/28), recortado por 4 cantos" data-xray-tool="code"></div> <div class="clip first" id="c1"><div class="clip" id="c2"><div class="clip" id="c3"><div class="clip" id="c4"> <div class="glass"></div> <div class="edge" id="edge"></div> <div class="stack" id="stack"> <div class="content" data-w="560"> <div class="kicker">Aprender</div> <div class="grid2"> <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V6l8-3 8 3v13l-8-3z"/><path d="M12 3v13"/></svg></span><span><b>Trilhas para começar</b><small>Do zero ao primeiro projeto com IA.</small></span></a> <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span><b>Aulas de 15 minutos</b><small>Um passo por vez, com imagem em cada um.</small></span></a> <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></span><span><b>Em três idiomas</b><small>Português, inglês e espanhol.</small></span></a> <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></span><span><b>Novos da semana</b><small>O que acabou de entrar no clube.</small></span></a> </div> </div> <div class="content" data-w="330"> <div class="kicker">Ao vivo</div> <div class="list"> <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span><b>Lives da semana</b><small>Agenda e link para entrar.</small></span></a> <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span><b>Áreas temáticas</b><small>Agentes, vídeo, gestão e mais.</small></span></a> <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9l5 3-5 3z"/></svg></span><span><b>Gravações</b><small>Perdeu ao vivo? Assista depois.</small></span></a> </div> </div> <div class="content" data-w="500"> <div class="kicker">Juntos</div> <div class="split"> <div class="list"> <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c1-3.5 3.4-5 6-5s5 1.5 6 5M15 15c2.6-.4 4.6.8 5.5 3.5"/></svg></span><span><b>Comunidade VIP</b><small>Grupo fechado no Telegram.</small></span></a> <a class="link" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.2-3 7.5-7 9-4-1.5-7-4.8-7-9V7z"/></svg></span><span><b>Arckhé</b><small>Conteúdo avançado e projetos.</small></span></a> </div> <a class="card" href="https://linnoff88-dev.github.io/arckhe-ai/"><div><b>Tire dúvidas com quem já fez.</b><small>Pergunte, mostre o seu projeto, ajude alguém.</small></div><span>ENTRAR →</span></a> </div> </div> <div class="content" data-w="620"> <div class="kicker">Ferramentas</div> <div class="grid3"> <a class="tile" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span><b>Buscas</b><small>Ache aulas e guias em segundos.</small></span></a> <a class="tile" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8M12 12v8"/></svg></span><span><b>Kits prontos</b><small>Baixe, rode e adapte.</small></span></a> <a class="tile" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span><b>Vídeos</b><small>Explicações curtas e diretas.</small></span></a> </div> </div> </div> </div></div></div></div> <div class="caret" id="caret" aria-hidden="true" data-xray="setinha · segue o item em mola 260/28" data-xray-tool="code"></div> </div> <section class="hero"> <div class="label">Aberto e gratuito</div> <h1>Aprenda IA no seu ritmo.</h1> <p class="lead">Cursos, lives e uma comunidade para quem quer usar inteligência artificial de verdade no dia a dia.</p> </section> </main> <div class="ghost" id="ghost" aria-hidden="true"> <svg viewBox="0 0 24 24"><path d="M3 2 L3 19.5 L7.6 15.4 L10.7 22 L13.8 20.6 L10.8 14.2 L17 14 Z" fill="#fffaf0" stroke="#17120f" stroke-width="1.5" stroke-linejoin="round"/></svg> </div> <script> (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var piece = $('piece'), menu = $('menu'), hl = $('hl'), panel = $('panel'), shadow = $('shadow');
@@ -478,20 +289,7 @@
 
   function start() { measure(); render(0); wake(); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
-})();
-</script>
-
-<!-- Raio-X: ?motion=xray desenha contorno e etiqueta em tudo que se move -->
-<style>
-  .xr-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-  .xr-box { position: absolute; left: 0; top: 0; border: 1.5px dashed #6C67BD; border-radius: 6px; }
-  .xr-tag { position: absolute; left: -1.5px; bottom: 100%; margin-bottom: 3px; white-space: nowrap;
-    font: 500 10px/1.25 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .03em;
-    color: #0b0b0d; background: #6C67BD; padding: 3px 6px; border-radius: 4px; }
-  .xr-box.below .xr-tag { bottom: auto; top: 100%; margin: 3px 0 0; }
-</style>
-<script>
-  (function () {
+})(); </script> <style>.xr-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.xr-box{position:absolute;left:0;top:0;border:1.5px dashed #6c67bd;border-radius:6px}.xr-tag{position:absolute;left:-1.5px;bottom:100%;margin-bottom:3px;white-space:nowrap;font:500 10px/1.25 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.03em;color:#0b0b0d;background:#6c67bd;padding:3px 6px;border-radius:4px}.xr-box.below .xr-tag{bottom:auto;top:100%;margin:3px 0 0}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> (function () {
     if (!window.MOTION || !MOTION.xray) return;
     var els = [].slice.call(document.querySelectorAll('[data-xray]'));
     var layer = document.createElement('div'); layer.className = 'xr-layer'; layer.setAttribute('aria-hidden', 'true');
@@ -510,7 +308,45 @@
       }
     };
     xrayTick(); addEventListener('resize', xrayTick); setTimeout(xrayTick, 600);
-  })();
-</script>
-</body>
-</html>
+  })(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

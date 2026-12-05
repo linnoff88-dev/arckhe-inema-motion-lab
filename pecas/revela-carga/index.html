@@ -1,236 +1,35 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revela carga</title>
-<meta name="description" content="Tela de carregamento com a marca ARCKHÉ que enche de âmbar e vira a transição para a página.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Sora:wght@600;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0b0b0d;
-    --painel: #111114;
-    --texto: #f3efe7;
-    --texto-2: rgba(243, 239, 231, .6);
-    --ambar: #6C67BD;
-    --creme: #f3efe7;
-    --tinta: #0b0b0d;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow-x: hidden; background: var(--bg); color: var(--texto); }
-  body { font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-
-  .palco { position: relative; height: 100vh; height: 100dvh; min-height: 520px; overflow: hidden; background: var(--bg); }
-
-  /* ---------- a página revelada ---------- */
-  .hero {
-    position: absolute; inset: 0; z-index: 1;
-    background:
-      radial-gradient(60% 70% at 78% 88%, rgba(226, 162, 59, .13), transparent 70%),
-      linear-gradient(180deg, var(--painel), var(--bg));
-    color: var(--texto);
-    display: flex; flex-direction: column;
-    padding: clamp(14px, 3vh, 28px) clamp(16px, 4vw, 56px) clamp(16px, 4vh, 40px);
-  }
-  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(243, 239, 231, .1); }
-  .marca-nav { font: 800 15px/1 Sora, sans-serif; letter-spacing: .02em; color: var(--texto); text-decoration: none; border-radius: 4px; }
-  .marca-nav b { color: var(--ambar); }
-  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(14px, 2.2vw, 28px); }
-  .nav a { color: var(--texto-2); text-decoration: none; font: 500 14px/1 Inter, sans-serif; border-radius: 4px; }
-  .nav a:hover { color: var(--texto); }
-  .corpo { flex: 1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 24px; min-height: 0; }
-  .texto { padding-bottom: clamp(8px, 4vh, 40px); min-width: 0; }
-  .rotulo { font: 500 12px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--ambar); margin: 0 0 14px; }
-  h1 {
-    margin: 0; font: 800 clamp(2.4rem, min(8vw, 12.5vh), 7.6rem)/.94 Sora, sans-serif; letter-spacing: -.045em;
-  }
-  .mascara { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .02em 0; margin-top: -.08em; }
-  .palavra { display: inline-block; will-change: transform; }
-  .ponto { color: var(--ambar); }
-  .sub { margin: 18px 0 0; max-width: 46ch; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.5; color: var(--texto-2); }
-  .acoes { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 22px; align-items: center; }
-  .cta {
-    display: inline-block; background: var(--ambar); color: var(--tinta); text-decoration: none;
-    font: 600 15px/1 Inter, sans-serif; padding: 14px 22px; border-radius: 999px;
-  }
-  .cta:hover { background: #f0b552; }
-  .rever {
-    font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase;
-    background: transparent; color: var(--texto); border: 1.5px solid rgba(243, 239, 231, .28); border-radius: 999px;
-    padding: 11px 16px; cursor: pointer;
-  }
-  .rever:hover { border-color: var(--texto); }
-  .hero a:focus-visible, .rever:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
-  .mascote-caixa { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; min-width: 0; }
-  .mascote { width: min(100%, 400px); height: auto; overflow: visible; will-change: transform; }
-
-  /* ---------- colunas da transição ---------- */
-  .colunas { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); pointer-events: none; }
-  .colunas span { display: block; height: 100%; will-change: transform; margin-right: -1px; }
-  .col-ambar { z-index: 2; }
-  .col-ambar span { background: var(--ambar); }
-  .col-preta { z-index: 3; }
-  .col-preta span { background: var(--bg); }
-
-  /* ---------- o carregador ---------- */
-  .carga { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-  .canto {
-    position: absolute; top: clamp(14px, 3vh, 28px);
-    font: 500 11px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--texto-2); will-change: opacity;
-  }
-  .canto-esq { left: clamp(16px, 4vw, 56px); }
-  .canto-dir { right: clamp(16px, 4vw, 56px); text-align: right; }
-  .canto b { color: var(--ambar); font-weight: 500; }
-  .marca {
-    --lado: min(45vh, 64vw);
-    position: absolute; left: 50%; top: 46%;
-    width: var(--lado); height: var(--lado);
-    margin: calc(var(--lado) / -2) 0 0 calc(var(--lado) / -2);
-    will-change: transform, opacity;
-  }
-  .marca svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  .etapa {
-    position: absolute; left: 0; right: 0; top: calc(46% + min(45vh, 64vw) / 2 + 22px); text-align: center;
-    font: 500 12px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--texto-2); will-change: opacity;
-  }
-  .etapa b { color: var(--ambar); font-weight: 500; }
-  .contador {
-    position: absolute; right: clamp(16px, 4vw, 56px); bottom: clamp(10px, 3vh, 26px);
-    font: 500 clamp(64px, 15vw, 180px)/.82 "JetBrains Mono", ui-monospace, monospace; letter-spacing: -.06em;
-    font-variant-numeric: tabular-nums; color: var(--texto); display: flex; align-items: flex-end;
-  }
-  .dig { display: inline-block; overflow: hidden; }
-  .dig span { display: inline-block; will-change: transform, opacity; }
-  .dig.zero span { opacity: .2; }
-  .pct { font-size: .22em; color: var(--ambar); margin-left: .25em; margin-bottom: .35em; letter-spacing: 0; display: inline-block; will-change: opacity; }
-  .linha {
-    position: absolute; left: 0; height: 2px; background: var(--ambar);
-    transform-origin: 0 50%; transform: scaleX(0); will-change: transform, opacity;
-  }
-
-  /* celular: composição própria, em pé. Carregador com a marca grande no terço de cima e a etapa
-     logo abaixo; página com a capivara ocupando o meio (de pé sobre uma linha de chão) e o texto embaixo. */
-  @media (max-width: 760px) {
-    .canto-dir { display: none; }
-    .marca { --lado: min(76vw, 40vh); top: 40%; }
-    .etapa { top: calc(40% + min(76vw, 40vh) / 2 + 22px); }
-    .corpo { display: flex; flex-direction: column; justify-content: flex-end; gap: 0; }
-    .mascote-caixa {
-      order: -1; flex: 1 1 auto; min-height: 120px; height: auto; align-items: flex-end;
-      border-bottom: 1px solid rgba(243, 239, 231, .12); margin-bottom: 22px;
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-    .mascote { width: min(64vw, 30vh, 260px); }
-    .texto { padding-bottom: 0; }
-    .nav ul li:nth-child(n+3) { display: none; }
-  }
-  @media (max-width: 420px) {
-    .sub { font-size: 14px; margin-top: 14px; }
-    .acoes { margin-top: 18px; }
-    .cta { padding: 13px 18px; font-size: 14px; }
-    .rever { padding: 10px 14px; font-size: 11px; }
-  }
-</style>
-</head>
-<body>
-<main class="palco" id="palco">
-  <section class="hero" id="hero" aria-label="Página inicial do ARCKHÉ AI">
-    <nav class="nav" aria-label="Principal">
-      <a class="marca-nav" href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ<b>.</b>CLUB</a>
-      <ul>
-        <li><a href="https://linnoff88-dev.github.io/arckhe-ai/">Cursos</a></li>
-        <li><a href="https://linnoff88-dev.github.io/arckhe-ai/">Lives</a></li>
-        <li><a href="https://linnoff88-dev.github.io/arckhe-ai/">Buscas</a></li>
-        <li><a href="https://linnoff88-dev.github.io/arckhe-ai/">VIP</a></li>
-      </ul>
-    </nav>
-    <div class="corpo">
-      <div class="texto">
-        <p class="rotulo">Cursos gratuitos de IA · 2026</p>
-        <h1 id="titulo" aria-label="Pronto quando você estiver.">
-          <span class="mascara"><span class="palavra" data-xray="palavra do título · sobe da máscara com mola" data-xray-tool="code">Pronto</span></span>
-          <span class="mascara"><span class="palavra" data-xray="palavra do título · sobe da máscara com mola" data-xray-tool="code">quando</span></span>
-          <span class="mascara"><span class="palavra" data-xray="palavra do título · sobe da máscara com mola" data-xray-tool="code">você</span></span>
-          <span class="mascara"><span class="palavra" data-xray="palavra do título · sobe da máscara com mola" data-xray-tool="code">estiver<span class="ponto">.</span></span></span>
-        </h1>
-        <p class="sub">Trilhas abertas, lives com a comunidade e um buscador para achar o próximo passo. Comece pelo primeiro módulo hoje.</p>
-        <div class="acoes">
-          <a class="cta" href="https://linnoff88-dev.github.io/arckhe-ai/">Começar agora</a>
-          <button type="button" class="rever" id="rever">Ver a abertura de novo</button>
-        </div>
-      </div>
-      <div class="mascote-caixa" aria-hidden="true">
-        <svg class="mascote" id="mascote" viewBox="0 0 220 170" data-xray="capivara · entra andando, amassa ao parar e acena" data-xray-tool="code">
-          <ellipse cx="110" cy="162" rx="78" ry="6" fill="rgba(0,0,0,.55)"/>
-          <g id="capi">
-            <g id="pernas" fill="#7a5232">
-              <rect id="p1" x="58" y="112" width="15" height="44" rx="7"/>
-              <rect id="p2" x="146" y="112" width="15" height="44" rx="7"/>
-              <rect id="p3" x="76" y="112" width="15" height="44" rx="7" fill="#9b6b43"/>
-              <rect id="p4" x="128" y="112" width="15" height="44" rx="7" fill="#9b6b43"/>
-            </g>
-            <ellipse cx="112" cy="102" rx="70" ry="42" fill="#9b6b43"/>
-            <ellipse cx="118" cy="88" rx="48" ry="20" fill="#b48459" opacity=".5"/>
-            <g id="cabeca">
-              <rect x="20" y="52" width="66" height="50" rx="22" fill="#9b6b43"/>
-              <rect x="14" y="70" width="34" height="32" rx="14" fill="#7a5232"/>
-              <circle cx="72" cy="52" r="9" fill="#7a5232"/>
-              <circle cx="46" cy="70" r="4.5" fill="#1e1510"/>
-              <circle cx="47.5" cy="68.5" r="1.4" fill="#f3efe7"/>
-              <ellipse cx="22" cy="80" rx="3" ry="2.2" fill="#1e1510"/>
-            </g>
-            <g id="braco">
-              <rect x="40" y="96" width="14" height="42" rx="7" fill="#7a5232"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <div class="colunas col-ambar" aria-hidden="true">
-    <span data-xray="coluna âmbar · sobe 130 ms depois da preta" data-xray-tool="code"></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
-  <div class="colunas col-preta" aria-hidden="true">
-    <span data-xray="coluna preta · sobe da esquerda para a direita" data-xray-tool="code"></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
-
-  <div class="carga" id="carga" aria-hidden="true">
-    <div class="canto canto-esq" id="cantoEsq"><b>ARCKHÉ</b>.CLUB · abrindo</div>
-    <div class="canto canto-dir" id="cantoDir">cursos gratuitos de IA</div>
-    <div class="marca" id="marca" data-xray="marca ARCKHÉ · enche de baixo para cima, pulsa e some" data-xray-tool="code">
-      <svg viewBox="-120 -120 240 240">
-        <defs>
-          <clipPath id="recorte" clipPathUnits="userSpaceOnUse">
-            <path id="formaMarca" clip-rule="evenodd" d="M0,-100 A100,100 0 1,1 0,100 A100,100 0 1,1 0,-100 Z M0,-62 A15,15 0 1,0 0,-32 A15,15 0 1,0 0,-62 Z M-13,-18 L13,-18 L13,62 Q13,70 5,70 L-5,70 Q-13,70 -13,62 Z"/>
-          </clipPath>
-        </defs>
-        <!-- a marca inteira já está lá desde o primeiro quadro: base escura + traço creme -->
-        <g clip-path="url(#recorte)"><rect x="-110" y="-110" width="220" height="220" fill="#1b1a1f"/></g>
-        <use href="#formaMarca" fill="none" stroke="#f3efe7" stroke-width="1.6" id="traco" style="opacity:.55"/>
-        <g clip-path="url(#recorte)">
-          <g id="liquido" data-xray="enchimento âmbar · sobe com a carga (translateY), a onda corre de lado" data-xray-tool="code">
-            <path id="onda2" fill="#C9821F" d=""/>
-            <path id="onda1" fill="#6C67BD" d=""/>
-          </g>
-        </g>
-        <g id="contorno" fill="none" stroke="#6C67BD" stroke-width="2" stroke-linecap="round" transform="scale(1.12)"></g>
-      </svg>
-    </div>
-    <div class="etapa" id="etapa" data-xray="etapa da carga · troca a cada terço" data-xray-tool="code"><b>01 / 03</b> · cursos</div>
-    <span class="linha" id="linha" data-xray="linha de progresso · cresce em scaleX" data-xray-tool="code"></span>
-    <div class="contador" id="contador" data-xray="contador · dígitos rolam para cima e saem" data-xray-tool="code">
-      <span class="dig"><span>0</span></span><span class="dig"><span>0</span></span><span class="dig"><span>0</span></span><span class="pct" id="pct">%</span>
-    </div>
-  </div>
-</main>
-
-<script>
-/* Raio-X e modos: ?motion=xray mostra o que se move, ?motion=off congela, ?demo=1 repete sem parar */
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Revela carga</title> <meta name="description" content="Tela de carregamento com a marca ARCKHÉ que enche de âmbar e vira a transição para a página."> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Sora:wght@600;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg:#0b0b0d;--painel:#111114;--texto:#f3efe7;--texto-2:rgba(243, 239, 231, .6);--ambar:#6C67BD;--creme:#f3efe7;--tinta:#0b0b0d}*{box-sizing:border-box}body,html{margin:0;height:100%;overflow-x:hidden;background:var(--bg);color:var(--texto)}body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}.palco{position:relative;height:100vh;height:100dvh;min-height:520px;overflow:hidden;background:var(--bg)}.hero{position:absolute;inset:0;z-index:1;background:radial-gradient(60% 70% at 78% 88%,rgba(108,103,189,.13),transparent 70%),linear-gradient(180deg,var(--painel),var(--bg));color:var(--texto);display:flex;flex-direction:column;padding:clamp(14px,3vh,28px) clamp(16px,4vw,56px) clamp(16px,4vh,40px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(243,239,231,.1)}.marca-nav{font:800 15px/1 Sora,sans-serif;letter-spacing:.02em;color:var(--texto);text-decoration:none;border-radius:4px}.marca-nav b{color:var(--ambar)}.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(14px,2.2vw,28px)}.nav a{color:var(--texto-2);text-decoration:none;font:500 14px/1 Inter,sans-serif;border-radius:4px}.nav a:hover{color:var(--texto)}.corpo{flex:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:24px;min-height:0}.texto{padding-bottom:clamp(8px,4vh,40px);min-width:0}.rotulo{font:500 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ambar);margin:0 0 14px}h1{margin:0;font:800 clamp(2.4rem, min(8vw, 12.5vh), 7.6rem)/.94 Sora,sans-serif;letter-spacing:-.045em}.mascara{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .02em 0;margin-top:-.08em}.palavra{display:inline-block;will-change:transform}.ponto{color:var(--ambar)}.sub{margin:18px 0 0;max-width:46ch;font-size:clamp(15px, 1.4vw, 18px);line-height:1.5;color:var(--texto-2)}.acoes{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:22px;align-items:center}.cta{display:inline-block;background:var(--ambar);color:var(--tinta);text-decoration:none;font:600 15px/1 Inter,sans-serif;padding:14px 22px;border-radius:999px}.cta:hover{background:#f0b552}.rever{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:0 0;color:var(--texto);border:1.5px solid rgba(243,239,231,.28);border-radius:999px;padding:11px 16px;cursor:pointer}.rever:hover{border-color:var(--texto)}.hero a:focus-visible,.rever:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}.mascote-caixa{position:relative;height:100%;display:flex;align-items:center;justify-content:center;min-width:0}.mascote{width:min(100%,400px);height:auto;overflow:visible;will-change:transform}.colunas{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);pointer-events:none}.colunas span{display:block;height:100%;will-change:transform;margin-right:-1px}.col-ambar{z-index:2}.col-ambar span{background:var(--ambar)}.col-preta{z-index:3}.col-preta span{background:var(--bg)}.carga{position:absolute;inset:0;z-index:4;pointer-events:none}.canto{position:absolute;top:clamp(14px,3vh,28px);font:500 11px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-2);will-change:opacity}.canto-esq{left:clamp(16px,4vw,56px)}.canto-dir{right:clamp(16px,4vw,56px);text-align:right}.canto b{color:var(--ambar);font-weight:500}.marca{--lado:min(45vh, 64vw);position:absolute;left:50%;top:46%;width:var(--lado);height:var(--lado);margin:calc(var(--lado)/ -2) 0 0 calc(var(--lado)/ -2);will-change:transform,opacity}.marca svg{width:100%;height:100%;display:block;overflow:visible}.etapa{position:absolute;left:0;right:0;top:calc(46% + min(45vh,64vw)/ 2 + 22px);text-align:center;font:500 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--texto-2);will-change:opacity}.etapa b{color:var(--ambar);font-weight:500}.contador{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(10px,3vh,26px);font:500 clamp(64px, 15vw, 180px)/.82 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--texto);display:flex;align-items:flex-end}.dig{display:inline-block;overflow:hidden}.dig span{display:inline-block;will-change:transform,opacity}.dig.zero span{opacity:.2}.pct{font-size:.22em;color:var(--ambar);margin-left:.25em;margin-bottom:.35em;letter-spacing:0;display:inline-block;will-change:opacity}.linha{position:absolute;left:0;height:2px;background:var(--ambar);transform-origin:0 50%;transform:scaleX(0);will-change:transform,opacity}@media (max-width:760px){.canto-dir{display:none}.marca{--lado:min(76vw, 40vh);top:40%}.etapa{top:calc(40% + min(76vw,40vh)/ 2 + 22px)}.corpo{display:flex;flex-direction:column;justify-content:flex-end;gap:0}.mascote-caixa{order:-1;flex:1 1 auto;min-height:120px;height:auto;align-items:flex-end;border-bottom:1px solid rgba(243,239,231,.12);margin-bottom:22px}.mascote{width:min(64vw,30vh,260px)}.texto{padding-bottom:0}.nav ul li:nth-child(n+3){display:none}}@media (max-width:420px){.sub{font-size:14px;margin-top:14px}.acoes{margin-top:18px}.cta{padding:13px 18px;font-size:14px}.rever{padding:10px 14px;font-size:11px}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <main class="palco" id="palco"> <section class="hero" id="hero" aria-label="Página inicial do ARCKHÉ AI"> <nav class="nav" aria-label="Principal"> <a class="marca-nav" href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ<b>.</b>CLUB</a> <ul> <li><a href="https://linnoff88-dev.github.io/arckhe-ai/">Cursos</a></li> <li><a href="https://linnoff88-dev.github.io/arckhe-ai/">Lives</a></li> <li><a href="https://linnoff88-dev.github.io/arckhe-ai/">Buscas</a></li> <li><a href="https://linnoff88-dev.github.io/arckhe-ai/">VIP</a></li> </ul> </nav> <div class="corpo"> <div class="texto"> <p class="rotulo">Cursos gratuitos de IA · 2026</p> <h1 id="titulo" aria-label="Pronto quando você estiver."> <span class="mascara"><span class="palavra" data-xray="palavra do título · sobe da máscara com mola" data-xray-tool="code">Pronto</span></span> <span class="mascara"><span class="palavra" data-xray="palavra do título · sobe da máscara com mola" data-xray-tool="code">quando</span></span> <span class="mascara"><span class="palavra" data-xray="palavra do título · sobe da máscara com mola" data-xray-tool="code">você</span></span> <span class="mascara"><span class="palavra" data-xray="palavra do título · sobe da máscara com mola" data-xray-tool="code">estiver<span class="ponto">.</span></span></span> </h1> <p class="sub">Trilhas abertas, lives com a comunidade e um buscador para achar o próximo passo. Comece pelo primeiro módulo hoje.</p> <div class="acoes"> <a class="cta" href="https://linnoff88-dev.github.io/arckhe-ai/">Começar agora</a> <button type="button" class="rever" id="rever">Ver a abertura de novo</button> </div> </div> <div class="mascote-caixa" aria-hidden="true"> <svg class="mascote" id="mascote" viewBox="0 0 220 170" data-xray="capivara · entra andando, amassa ao parar e acena" data-xray-tool="code"> <ellipse cx="110" cy="162" rx="78" ry="6" fill="rgba(0,0,0,.55)"/> <g id="capi"> <g id="pernas" fill="#7a5232"> <rect id="p1" x="58" y="112" width="15" height="44" rx="7"/> <rect id="p2" x="146" y="112" width="15" height="44" rx="7"/> <rect id="p3" x="76" y="112" width="15" height="44" rx="7" fill="#9b6b43"/> <rect id="p4" x="128" y="112" width="15" height="44" rx="7" fill="#9b6b43"/> </g> <ellipse cx="112" cy="102" rx="70" ry="42" fill="#9b6b43"/> <ellipse cx="118" cy="88" rx="48" ry="20" fill="#b48459" opacity=".5"/> <g id="cabeca"> <rect x="20" y="52" width="66" height="50" rx="22" fill="#9b6b43"/> <rect x="14" y="70" width="34" height="32" rx="14" fill="#7a5232"/> <circle cx="72" cy="52" r="9" fill="#7a5232"/> <circle cx="46" cy="70" r="4.5" fill="#1e1510"/> <circle cx="47.5" cy="68.5" r="1.4" fill="#f3efe7"/> <ellipse cx="22" cy="80" rx="3" ry="2.2" fill="#1e1510"/> </g> <g id="braco"> <rect x="40" y="96" width="14" height="42" rx="7" fill="#7a5232"/> </g> </g> </svg> </div> </div> </section> <div class="colunas col-ambar" aria-hidden="true"> <span data-xray="coluna âmbar · sobe 130 ms depois da preta" data-xray-tool="code"></span><span></span><span></span><span></span><span></span><span></span> </div> <div class="colunas col-preta" aria-hidden="true"> <span data-xray="coluna preta · sobe da esquerda para a direita" data-xray-tool="code"></span><span></span><span></span><span></span><span></span><span></span> </div> <div class="carga" id="carga" aria-hidden="true"> <div class="canto canto-esq" id="cantoEsq"><b>ARCKHÉ</b>.CLUB · abrindo</div> <div class="canto canto-dir" id="cantoDir">cursos gratuitos de IA</div> <div class="marca" id="marca" data-xray="marca ARCKHÉ · enche de baixo para cima, pulsa e some" data-xray-tool="code"> <svg viewBox="-120 -120 240 240"> <defs> <clipPath id="recorte" clipPathUnits="userSpaceOnUse"> <path id="formaMarca" clip-rule="evenodd" d="M0,-100 A100,100 0 1,1 0,100 A100,100 0 1,1 0,-100 Z M0,-62 A15,15 0 1,0 0,-32 A15,15 0 1,0 0,-62 Z M-13,-18 L13,-18 L13,62 Q13,70 5,70 L-5,70 Q-13,70 -13,62 Z"/> </clipPath> </defs> <g clip-path="url(#recorte)"><rect x="-110" y="-110" width="220" height="220" fill="#1b1a1f"/></g> <use href="#formaMarca" fill="none" stroke="#f3efe7" stroke-width="1.6" id="traco" style="opacity:.55"/> <g clip-path="url(#recorte)"> <g id="liquido" data-xray="enchimento âmbar · sobe com a carga (translateY), a onda corre de lado" data-xray-tool="code"> <path id="onda2" fill="#C9821F" d=""/> <path id="onda1" fill="#6C67BD" d=""/> </g> </g> <g id="contorno" fill="none" stroke="#6C67BD" stroke-width="2" stroke-linecap="round" transform="scale(1.12)"></g> </svg> </div> <div class="etapa" id="etapa" data-xray="etapa da carga · troca a cada terço" data-xray-tool="code"><b>01 / 03</b> · cursos</div> <span class="linha" id="linha" data-xray="linha de progresso · cresce em scaleX" data-xray-tool="code"></span> <div class="contador" id="contador" data-xray="contador · dígitos rolam para cima e saem" data-xray-tool="code"> <span class="dig"><span>0</span></span><span class="dig"><span>0</span></span><span class="dig"><span>0</span></span><span class="pct" id="pct">%</span> </div> </div> </main> <script> /* Raio-X e modos: ?motion=xray mostra o que se move, ?motion=off congela, ?demo=1 repete sem parar */
 window.MOTION = (() => {
   const q = new URLSearchParams(location.search);
   const modo = q.get('motion');
@@ -266,11 +65,7 @@ window.MOTION = (() => {
   };
   setInterval(desenhar, 200);
   return api;
-})();
-</script>
-
-<script>
-(() => {
+})(); </script> <script> (() => {
   'use strict';
   /* ===== roteiro (ms), espelha o PROMPT.md ===== */
   const ENTRA_DUR = 360;                      // 1. a marca inteira acende e sobe 12 px
@@ -529,7 +324,45 @@ window.MOTION = (() => {
     medir(); render(t); ligar();
   });
   medir(); render(t);
-})();
-</script>
-</body>
-</html>
+})(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

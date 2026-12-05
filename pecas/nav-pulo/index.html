@@ -1,177 +1,40 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Navegação com pulo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-<script>
-  // ?demo=1 demonstração contínua · ?motion=off parado no estado final · ?motion=xray raio-X
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Navegação com pulo</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script> // ?demo=1 demonstração contínua · ?motion=off parado no estado final · ?motion=xray raio-X
   (function () {
     var q = location.search, m = (q.match(/[?&]motion=([a-z]+)/) || [])[1] || '';
     window.MOTION = { demo: /[?&]demo=1\b/.test(q), off: m === 'off', xray: m === 'xray' };
     if (MOTION.off) document.documentElement.classList.add('motion-off');
-  })();
-</script>
-<style>
-  :root {
-    --bg: #0b0b0d; --surface: #111114; --fg: #f3efe7; --fg-2: rgba(243,239,231,.62);
-    --accent: #6C67BD; --ink: #0b0b0d; --line: #24242a;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; }
-  body { background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; }
-
-  main {
-    position: relative; height: 100vh; height: 100dvh; width: 100%;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 24px 16px; text-align: center; overflow: hidden;
-    background:
-      radial-gradient(60% 50% at 50% 30%, rgba(226,162,59,.08), transparent 70%),
-      var(--bg);
-  }
-  .label {
-    font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500;
-    font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
-  }
-  .label b { color: var(--fg); font-weight: 500; }
-
-  /* ---------- barra de navegação ---------- */
-  .nav-wrap { position: relative; padding-top: 86px; margin-top: 4px; max-width: 100%; }
-  nav {
-    position: relative; display: flex; gap: 2px; padding: 5px;
-    background: var(--surface); border: 2.5px solid var(--fg); border-radius: 999px;
-    box-shadow: 5px 5px 0 var(--accent);
-  }
-  .tab {
-    position: relative; z-index: 2; appearance: none; border: 0; background: transparent;
-    color: var(--fg); font: 600 17px/1 Inter, system-ui, sans-serif;
-    padding: 15px 26px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-    transition: color 220ms ease;
-  }
-  .tab[aria-current="page"] { color: var(--ink); }
-  .tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .tab:hover:not([aria-current="page"]) { color: var(--accent); }
-
-  /* pílula ativa: duas tampas + meio, só transform */
-  .pill { position: absolute; left: 0; top: 5px; height: 0; z-index: 1; pointer-events: none; }
-  .pill > div { position: absolute; left: 0; top: 0; will-change: transform; }
-  .cap { overflow: hidden; }
-  .cap i {
-    position: absolute; top: 0; display: block; border-radius: 50%;
-    background: var(--accent); border: 2.5px solid var(--ink);
-  }
-  .mid { width: 100px; background: var(--accent); border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform-origin: 0 0; }
-
-  /* mascote */
-  .buddy {
-    position: absolute; left: 0; top: 0; width: 88px; height: 80px; pointer-events: none; z-index: 3;
-    will-change: transform;
-  }
-  .buddy-in { width: 100%; height: 100%; transform-origin: 50% 100%; will-change: transform; }
-  .buddy svg { width: 100%; height: 100%; overflow: visible; display: block; }
-
-  /* ---------- título que troca letra a letra ---------- */
-  .copy { margin-top: clamp(30px, 8vh, 72px); max-width: 760px; width: 100%; }
-  .roll {
-    display: grid; margin: 0; font-family: Sora, Inter, sans-serif; font-weight: 700;
-    font-size: clamp(2.1rem, 7vw, 4.6rem); line-height: 1.08; letter-spacing: -.035em;
-  }
-  .roll > .layer { grid-area: 1 / 1; }
-  .w { display: inline-block; white-space: nowrap; }
-  .cw { display: inline-block; overflow: hidden; vertical-align: bottom; padding-top: .14em; margin-top: -.14em; }
-  .c { display: inline-block; transform: translateY(112%); will-change: transform; }
-  .layer.in .c { transform: none; transition: transform 560ms cubic-bezier(.3,1.65,.5,1); }
-  .layer.out .c { transform: translateY(-135%); transition: transform 360ms cubic-bezier(.6,0,.85,.35); }
-  .layer.static .c { transform: none; transition: none; }
-  .roll .dot { color: var(--accent); }
-  .sub {
-    margin: 14px auto 0; max-width: 34em; color: var(--fg-2); font-size: clamp(1rem, 2.2vw, 1.2rem); line-height: 1.5;
-    display: grid;
-  }
-  .sub span { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity 300ms ease, transform 300ms ease; }
-  .sub span.on { opacity: 1; transform: none; transition: opacity 420ms ease 180ms, transform 420ms ease 180ms; }
-  .hint { margin-top: clamp(20px, 5vh, 44px); color: rgba(243,239,231,.4); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* cursor fantasma */
-  .ghost { position: fixed; left: 0; top: 0; width: 30px; height: 30px; pointer-events: none;
-    z-index: 10; opacity: 0; will-change: transform, opacity; }
-  .ghost svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
-  .ring { position: fixed; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%;
-    border: 2px solid var(--accent); pointer-events: none; z-index: 9; opacity: 0; will-change: transform, opacity; }
-
-  @media (max-width: 520px) {
-    nav { padding: 4px; box-shadow: 4px 4px 0 var(--accent); }
-    .tab { font-size: 13.5px; padding: 12px 13px; }
-    .pill { top: 4px; }
-    .nav-wrap { padding-top: 70px; }
-    .buddy { width: 70px; height: 64px; }
-  }
-  @media (max-width: 359px) { .tab { padding: 11px 10px; font-size: 13px; } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-  .motion-off *, .motion-off *::before, .motion-off *::after { transition: none !important; }
-</style>
-</head>
-<body>
-<main id="piece">
-  <div class="label">ARCKHÉ<b>.CLUB</b> · navegação</div>
-
-  <div class="nav-wrap" id="navWrap">
-    <nav id="nav" aria-label="Seções do ARCKHÉ">
-      <div class="pill" id="pill" aria-hidden="true">
-        <div class="cap" id="capL"><i></i></div>
-        <div class="mid" id="mid" data-xray="pílula ativa · duas bordas em mola, a da frente dura e a de trás mole" data-xray-tool="code"></div>
-        <div class="cap" id="capR"><i></i></div>
-      </div>
-      <button class="tab" type="button" aria-current="page">Cursos</button>
-      <button class="tab" type="button">Lives</button>
-      <button class="tab" type="button">Buscas</button>
-      <button class="tab" type="button">VIP</button>
-    </nav>
-
-    <div class="buddy" id="buddy" aria-hidden="true" data-xray="capivara · agacha, pula em arco, inclina e amassa ao pousar" data-xray-tool="code">
-      <div class="buddy-in" id="buddyIn">
-        <svg viewBox="0 0 64 58">
-          <g id="flip">
-            <g id="legB"><rect x="15" y="40" width="8" height="15" rx="4" fill="#6e4a2c"/></g>
-            <g id="legB2"><rect x="24" y="41" width="8" height="14" rx="4" fill="#7a5232"/></g>
-            <g id="legF"><rect x="38" y="41" width="8" height="14" rx="4" fill="#7a5232"/></g>
-            <g id="legF2"><rect x="45" y="40" width="8" height="15" rx="4" fill="#6e4a2c"/></g>
-            <ellipse cx="31" cy="34" rx="23" ry="14" fill="#9b6b43"/>
-            <ellipse cx="27" cy="29" rx="15" ry="6" fill="#b48459" opacity=".55"/>
-            <rect x="38" y="13" width="23" height="21" rx="8" fill="#9b6b43"/>
-            <rect x="51" y="18" width="11" height="15" rx="5" fill="#7a5232"/>
-            <circle cx="43" cy="13.5" r="4" fill="#7a5232"/>
-            <g id="eye"><ellipse cx="49" cy="20" rx="2.2" ry="2.4" fill="#17120f"/></g>
-            <circle cx="49.7" cy="19.2" r=".7" fill="#fff4d6"/>
-            <ellipse cx="59" cy="22.5" rx="1.2" ry=".9" fill="#2a1d14"/>
-            <path d="M37 31 Q44 37 52 33 L50 38 Q43 40 36 35 Z" fill="#6C67BD"/>
-            <g id="arm"><rect x="-2.6" y="-1" width="5.2" height="14" rx="2.6" fill="#7a5232"/></g>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </div>
-
-  <div class="copy">
-    <h1 class="roll" id="roll" aria-hidden="true" data-xray="título · letras saem rolando para cima, as novas sobem com 22 ms entre elas" data-xray-tool="code"></h1>
-    <p class="sr" id="live" aria-live="polite"></p>
-    <p class="sub" id="sub" aria-hidden="true" data-xray="frase de apoio · troca por cross-fade com 6 px" data-xray-tool="code"></p>
-  </div>
-  <div class="label hint">Clique numa aba ou use as setas ← →</div>
-</main>
-
-<div class="ring" id="ring" aria-hidden="true"></div>
-<div class="ghost" id="ghost" aria-hidden="true">
-  <svg viewBox="0 0 24 24"><path d="M3 2 L3 19.5 L7.6 15.4 L10.7 22 L13.8 20.6 L10.8 14.2 L17 14 Z" fill="#fffaf0" stroke="#17120f" stroke-width="1.5" stroke-linejoin="round"/></svg>
-</div>
-
-<script>
-(function () {
+  })(); </script> <style>:root{--bg:#0b0b0d;--surface:#111114;--fg:#f3efe7;--fg-2:rgba(243,239,231,.62);--accent:#6C67BD;--ink:#0b0b0d;--line:#24242a}*,::after,::before{box-sizing:border-box}body,html{margin:0;height:100%;overflow:hidden}body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}main{position:relative;height:100vh;height:100dvh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;text-align:center;overflow:hidden;background:radial-gradient(60% 50% at 50% 30%,rgba(108,103,189,.08),transparent 70%),var(--bg)}.label{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.label b{color:var(--fg);font-weight:500}.nav-wrap{position:relative;padding-top:86px;margin-top:4px;max-width:100%}nav{position:relative;display:flex;gap:2px;padding:5px;background:var(--surface);border:2.5px solid var(--fg);border-radius:999px;box-shadow:5px 5px 0 var(--accent)}.tab{position:relative;z-index:2;appearance:none;border:0;background:0 0;color:var(--fg);font:600 17px/1 Inter,system-ui,sans-serif;padding:15px 26px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color 220ms ease}.tab[aria-current=page]{color:var(--ink)}.tab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.tab:hover:not([aria-current=page]){color:var(--accent)}.pill{position:absolute;left:0;top:5px;height:0;z-index:1;pointer-events:none}.pill>div{position:absolute;left:0;top:0;will-change:transform}.cap{overflow:hidden}.cap i{position:absolute;top:0;display:block;border-radius:50%;background:var(--accent);border:2.5px solid var(--ink)}.mid{width:100px;background:var(--accent);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform-origin:0 0}.buddy{position:absolute;left:0;top:0;width:88px;height:80px;pointer-events:none;z-index:3;will-change:transform}.buddy-in{width:100%;height:100%;transform-origin:50% 100%;will-change:transform}.buddy svg{width:100%;height:100%;overflow:visible;display:block}.copy{margin-top:clamp(30px,8vh,72px);max-width:760px;width:100%}.roll{display:grid;margin:0;font-family:Sora,Inter,sans-serif;font-weight:700;font-size:clamp(2.1rem, 7vw, 4.6rem);line-height:1.08;letter-spacing:-.035em}.roll>.layer{grid-area:1/1}.w{display:inline-block;white-space:nowrap}.cw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-top:.14em;margin-top:-.14em}.c{display:inline-block;transform:translateY(112%);will-change:transform}.layer.in .c{transform:none;transition:transform 560ms cubic-bezier(.3,1.65,.5,1)}.layer.out .c{transform:translateY(-135%);transition:transform 360ms cubic-bezier(.6,0,.85,.35)}.layer.static .c{transform:none;transition:none}.roll .dot{color:var(--accent)}.sub{margin:14px auto 0;max-width:34em;color:var(--fg-2);font-size:clamp(1rem, 2.2vw, 1.2rem);line-height:1.5;display:grid}.sub span{grid-area:1/1;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}.sub span.on{opacity:1;transform:none;transition:opacity 420ms ease 180ms,transform 420ms ease 180ms}.hint{margin-top:clamp(20px,5vh,44px);color:rgba(243,239,231,.4)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ghost{position:fixed;left:0;top:0;width:30px;height:30px;pointer-events:none;z-index:10;opacity:0;will-change:transform,opacity}.ghost svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}.ring{position:fixed;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;z-index:9;opacity:0;will-change:transform,opacity}@media (max-width:520px){nav{padding:4px;box-shadow:4px 4px 0 var(--accent)}.tab{font-size:13.5px;padding:12px 13px}.pill{top:4px}.nav-wrap{padding-top:70px}.buddy{width:70px;height:64px}}@media (max-width:359px){.tab{padding:11px 10px;font-size:13px}}@media (prefers-reduced-motion:reduce){*,::after,::before{transition:none!important}}.motion-off *,.motion-off ::after,.motion-off ::before{transition:none!important}</style> </head> <body> <main id="piece"> <div class="label">ARCKHÉ<b>.CLUB</b> · navegação</div> <div class="nav-wrap" id="navWrap"> <nav id="nav" aria-label="Seções do ARCKHÉ"> <div class="pill" id="pill" aria-hidden="true"> <div class="cap" id="capL"><i></i></div> <div class="mid" id="mid" data-xray="pílula ativa · duas bordas em mola, a da frente dura e a de trás mole" data-xray-tool="code"></div> <div class="cap" id="capR"><i></i></div> </div> <button class="tab" type="button" aria-current="page">Cursos</button> <button class="tab" type="button">Lives</button> <button class="tab" type="button">Buscas</button> <button class="tab" type="button">VIP</button> </nav> <div class="buddy" id="buddy" aria-hidden="true" data-xray="capivara · agacha, pula em arco, inclina e amassa ao pousar" data-xray-tool="code"> <div class="buddy-in" id="buddyIn"> <svg viewBox="0 0 64 58"> <g id="flip"> <g id="legB"><rect x="15" y="40" width="8" height="15" rx="4" fill="#6e4a2c"/></g> <g id="legB2"><rect x="24" y="41" width="8" height="14" rx="4" fill="#7a5232"/></g> <g id="legF"><rect x="38" y="41" width="8" height="14" rx="4" fill="#7a5232"/></g> <g id="legF2"><rect x="45" y="40" width="8" height="15" rx="4" fill="#6e4a2c"/></g> <ellipse cx="31" cy="34" rx="23" ry="14" fill="#9b6b43"/> <ellipse cx="27" cy="29" rx="15" ry="6" fill="#b48459" opacity=".55"/> <rect x="38" y="13" width="23" height="21" rx="8" fill="#9b6b43"/> <rect x="51" y="18" width="11" height="15" rx="5" fill="#7a5232"/> <circle cx="43" cy="13.5" r="4" fill="#7a5232"/> <g id="eye"><ellipse cx="49" cy="20" rx="2.2" ry="2.4" fill="#17120f"/></g> <circle cx="49.7" cy="19.2" r=".7" fill="#fff4d6"/> <ellipse cx="59" cy="22.5" rx="1.2" ry=".9" fill="#2a1d14"/> <path d="M37 31 Q44 37 52 33 L50 38 Q43 40 36 35 Z" fill="#6C67BD"/> <g id="arm"><rect x="-2.6" y="-1" width="5.2" height="14" rx="2.6" fill="#7a5232"/></g> </g> </svg> </div> </div> </div> <div class="copy"> <h1 class="roll" id="roll" aria-hidden="true" data-xray="título · letras saem rolando para cima, as novas sobem com 22 ms entre elas" data-xray-tool="code"></h1> <p class="sr" id="live" aria-live="polite"></p> <p class="sub" id="sub" aria-hidden="true" data-xray="frase de apoio · troca por cross-fade com 6 px" data-xray-tool="code"></p> </div> <div class="label hint">Clique numa aba ou use as setas ← →</div> </main> <div class="ring" id="ring" aria-hidden="true"></div> <div class="ghost" id="ghost" aria-hidden="true"> <svg viewBox="0 0 24 24"><path d="M3 2 L3 19.5 L7.6 15.4 L10.7 22 L13.8 20.6 L10.8 14.2 L17 14 Z" fill="#fffaf0" stroke="#17120f" stroke-width="1.5" stroke-linejoin="round"/></svg> </div> <script> (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var nav = $('nav'), navWrap = $('navWrap'), tabs = [].slice.call(nav.querySelectorAll('.tab'));
@@ -471,20 +334,7 @@
     render(0); wake();
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
-})();
-</script>
-
-<!-- Raio-X: ?motion=xray desenha contorno e etiqueta em tudo que se move -->
-<style>
-  .xr-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-  .xr-box { position: absolute; left: 0; top: 0; border: 1.5px dashed #6C67BD; border-radius: 6px; }
-  .xr-tag { position: absolute; left: -1.5px; bottom: 100%; margin-bottom: 3px; white-space: nowrap;
-    font: 500 10px/1.25 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .03em;
-    color: #0b0b0d; background: #6C67BD; padding: 3px 6px; border-radius: 4px; }
-  .xr-box.below .xr-tag { bottom: auto; top: 100%; margin: 3px 0 0; }
-</style>
-<script>
-  (function () {
+})(); </script> <style>.xr-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.xr-box{position:absolute;left:0;top:0;border:1.5px dashed #6c67bd;border-radius:6px}.xr-tag{position:absolute;left:-1.5px;bottom:100%;margin-bottom:3px;white-space:nowrap;font:500 10px/1.25 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.03em;color:#0b0b0d;background:#6c67bd;padding:3px 6px;border-radius:4px}.xr-box.below .xr-tag{bottom:auto;top:100%;margin:3px 0 0}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> (function () {
     if (!window.MOTION || !MOTION.xray) return;
     var els = [].slice.call(document.querySelectorAll('[data-xray]'));
     var layer = document.createElement('div'); layer.className = 'xr-layer'; layer.setAttribute('aria-hidden', 'true');
@@ -503,7 +353,45 @@
       }
     };
     xrayTick(); addEventListener('resize', xrayTick); setTimeout(xrayTick, 600);
-  })();
-</script>
-</body>
-</html>
+  })(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

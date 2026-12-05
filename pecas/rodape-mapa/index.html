@@ -1,140 +1,35 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rodapé mapa</title>
-<meta name="description" content="Rodapé com cartões das comunidades ARCKHÉ por idioma e um mapa ilustrado onde a capivara caminha até o ponto escolhido.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Sora:wght@600;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0b0b0d;
-    --painel: #111114;
-    --linha: #24242a;
-    --texto: #f3efe7;
-    --texto-2: rgba(243, 239, 231, .6);
-    --ambar: #6C67BD;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow-x: hidden; background: var(--bg); color: var(--texto); }
-  body { font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-
-  .rodape {
-    position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden;
-    background: var(--painel); border-top: 1px solid var(--linha);
-    display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: clamp(16px, 3vw, 40px);
-    padding: clamp(16px, 4vh, 40px) clamp(16px, 4vw, 48px);
-  }
-  .esq { display: flex; flex-direction: column; min-width: 0; }
-  .rotulo { font: 500 11px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--ambar); }
-  .marca { margin: 8px 0 0; font: 800 clamp(3rem, min(8vw, 15vh), 7rem)/.88 Sora, sans-serif; letter-spacing: -.05em; }
-  .marca span { color: var(--ambar); }
-  .sub { margin: 10px 0 0; color: var(--texto-2); max-width: 38ch; font-size: 14px; }
-
-  .cartoes { position: relative; margin-top: clamp(12px, 3vh, 26px); display: grid; gap: 8px; }
-  .placa {
-    position: absolute; left: 0; right: 0; top: 0; border-radius: 14px; background: #1c1c21;
-    box-shadow: inset 3px 0 0 var(--ambar), 0 10px 30px rgba(0, 0, 0, .35); will-change: transform; pointer-events: none;
-  }
-  .cartao {
-    position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center;
-    width: 100%; text-align: left; padding: 10px 14px; border: 1px solid rgba(243, 239, 231, .1); border-radius: 14px;
-    background: transparent; color: var(--texto); font: inherit; cursor: pointer;
-  }
-  .cartao:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
-  .cidade { font: 600 17px/1.2 Sora, sans-serif; }
-  .idioma { grid-column: 1; font-size: 13px; color: var(--texto-2); }
-  .hora { grid-column: 2; grid-row: 1; justify-self: end; font: 500 17px/1.2 "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
-  .meta { grid-column: 2; grid-row: 2; justify-self: end; display: flex; gap: 8px; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: .06em; color: var(--texto-2); }
-  .estado { padding: 3px 7px; border-radius: 999px; border: 1px solid currentColor; }
-  .estado.dia { color: var(--ambar); }
-  .estado.noite { color: #9fb4ff; }
-
-  .pe { margin-top: auto; padding-top: 16px; display: grid; gap: 6px; font-size: 13px; color: var(--texto-2); }
-  .pe a { color: var(--texto); text-decoration: none; border-radius: 4px; }
-  .pe a:hover { color: var(--ambar); }
-  .pe a:focus-visible { outline: 2px solid var(--ambar); outline-offset: 3px; }
-  .pe .site { font: 600 18px/1.2 Sora, sans-serif; }
-
-  .mapa {
-    position: relative; min-width: 0; min-height: 300px; border-radius: 22px; overflow: hidden;
-    background: #26262c; box-shadow: inset 0 0 0 1px rgba(243, 239, 231, .08);
-    touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
-  }
-  .mapa.arrastando { cursor: grabbing; }
-  .mapa:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
-  .mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .mapa .grao { position: absolute; inset: 0; pointer-events: none; opacity: .08; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .mapa .legenda { position: absolute; left: 14px; bottom: 12px; font: 500 10px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: rgba(243, 239, 231, .45); pointer-events: none; }
-  .camera { will-change: transform; }
-
-  .fantasma { position: absolute; left: 0; top: 0; width: 30px; height: 30px; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
-    filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, .55)); }
-  .fantasma svg { width: 100%; height: 100%; display: block; transform-origin: 3px 2px; transition: transform .12s; }
-  .fantasma.aperta svg { transform: scale(.85); }
-
-  @media (max-width: 800px) {
-    .rodape { grid-template-columns: 1fr; grid-template-rows: auto minmax(280px, 1fr); }
-    .sub { display: none; }
-    .cartao { padding: 8px 12px; }
-    .cidade, .hora { font-size: 15px; }
-    .pe { display: none; }
-  }
-</style>
-</head>
-<body>
-<footer class="rodape" id="rodape">
-  <div class="esq">
-    <span class="rotulo">Comunidade · três idiomas</span>
-    <p class="marca">ARCKHÉ<span>.</span></p>
-    <p class="sub">Cursos e lives em português, espanhol e inglês. Escolha um ponto e veja que horas são lá agora.</p>
-    <div class="cartoes" id="cartoes">
-      <span class="placa" id="placa" aria-hidden="true" data-xray="placa ativa · desliza até o cartão escolhido" data-xray-tool="code"></span>
-      <button type="button" class="cartao" data-i="0" aria-pressed="true">
-        <span class="cidade">São Paulo</span><span class="hora" data-tz="America/Sao_Paulo">--:--</span>
-        <span class="idioma">Cursos em português</span><span class="meta"><span class="utc">UTC</span><span class="estado">--</span></span>
-      </button>
-      <button type="button" class="cartao" data-i="1" aria-pressed="false">
-        <span class="cidade">Cidade do México</span><span class="hora" data-tz="America/Mexico_City">--:--</span>
-        <span class="idioma">Cursos em espanhol</span><span class="meta"><span class="utc">UTC</span><span class="estado">--</span></span>
-      </button>
-      <button type="button" class="cartao" data-i="2" aria-pressed="false">
-        <span class="cidade">Nova York</span><span class="hora" data-tz="America/New_York">--:--</span>
-        <span class="idioma">Cursos em inglês</span><span class="meta"><span class="utc">UTC</span><span class="estado">--</span></span>
-      </button>
-    </div>
-    <div class="pe">
-      <a class="site" href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a>
-      <span><a href="https://linnoff88-dev.github.io/arckhe-ai/">Lives</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/">Buscas</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/">VIP</a></span>
-      <span>© 2026 ARCKHÉ AI · conteúdo aberto e gratuito</span>
-    </div>
-  </div>
-
-  <div class="mapa" id="mapa" tabindex="0" aria-label="Mapa ilustrativo. Arraste ou use as setas para mover; escolha um cartão para a capivara caminhar até lá.">
-    <svg id="svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <radialGradient id="nuvem"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      </defs>
-      <g class="camera" id="camera" data-xray="câmera · mola criticamente amortecida enquadra capivara e destino" data-xray-tool="code">
-        <g id="cidade"></g>
-        <g id="vivos"></g>
-      </g>
-    </svg>
-    <div class="grao" aria-hidden="true"></div>
-    <span class="legenda" aria-hidden="true">mapa ilustrativo · arraste para mover</span>
-  </div>
-
-  <div class="fantasma" id="fantasma" aria-hidden="true">
-    <svg viewBox="0 0 30 30"><path d="M3 2 L3 24 L9 18.5 L13 27 L17 25.2 L13 16.8 L21 16.8 Z" fill="#f3efe7" stroke="#0b0b0d" stroke-width="2" stroke-linejoin="round"/></svg>
-  </div>
-</footer>
-
-<script>
-/* Raio-X e modos: ?motion=xray mostra o que se move, ?motion=off congela, ?demo=1 repete sem parar */
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Rodapé mapa</title> <meta name="description" content="Rodapé com cartões das comunidades ARCKHÉ por idioma e um mapa ilustrado onde a capivara caminha até o ponto escolhido."> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Sora:wght@600;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg:#0b0b0d;--painel:#111114;--linha:#24242a;--texto:#f3efe7;--texto-2:rgba(243, 239, 231, .6);--ambar:#6C67BD}*{box-sizing:border-box}body,html{margin:0;height:100%;overflow-x:hidden;background:var(--bg);color:var(--texto)}body{font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}.rodape{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;background:var(--painel);border-top:1px solid var(--linha);display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(16px,3vw,40px);padding:clamp(16px,4vh,40px) clamp(16px,4vw,48px)}.esq{display:flex;flex-direction:column;min-width:0}.rotulo{font:500 11px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ambar)}.marca{margin:8px 0 0;font:800 clamp(3rem, min(8vw, 15vh), 7rem)/.88 Sora,sans-serif;letter-spacing:-.05em}.marca span{color:var(--ambar)}.sub{margin:10px 0 0;color:var(--texto-2);max-width:38ch;font-size:14px}.cartoes{position:relative;margin-top:clamp(12px,3vh,26px);display:grid;gap:8px}.placa{position:absolute;left:0;right:0;top:0;border-radius:14px;background:#1c1c21;box-shadow:inset 3px 0 0 var(--ambar),0 10px 30px rgba(0,0,0,.35);will-change:transform;pointer-events:none}.cartao{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;width:100%;text-align:left;padding:10px 14px;border:1px solid rgba(243,239,231,.1);border-radius:14px;background:0 0;color:var(--texto);font:inherit;cursor:pointer}.cartao:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}.cidade{font:600 17px/1.2 Sora,sans-serif}.idioma{grid-column:1;font-size:13px;color:var(--texto-2)}.hora{grid-column:2;grid-row:1;justify-self:end;font:500 17px/1.2 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums}.meta{grid-column:2;grid-row:2;justify-self:end;display:flex;gap:8px;align-items:center;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--texto-2)}.estado{padding:3px 7px;border-radius:999px;border:1px solid currentColor}.estado.dia{color:var(--ambar)}.estado.noite{color:#9fb4ff}.pe{margin-top:auto;padding-top:16px;display:grid;gap:6px;font-size:13px;color:var(--texto-2)}.pe a{color:var(--texto);text-decoration:none;border-radius:4px}.pe a:hover{color:var(--ambar)}.pe a:focus-visible{outline:2px solid var(--ambar);outline-offset:3px}.pe .site{font:600 18px/1.2 Sora,sans-serif}.mapa{position:relative;min-width:0;min-height:300px;border-radius:22px;overflow:hidden;background:#26262c;box-shadow:inset 0 0 0 1px rgba(243,239,231,.08);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.mapa.arrastando{cursor:grabbing}.mapa:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}.mapa svg{position:absolute;inset:0;width:100%;height:100%;display:block}.mapa .grao{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.mapa .legenda{position:absolute;left:14px;bottom:12px;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,239,231,.45);pointer-events:none}.camera{will-change:transform}.fantasma{position:absolute;left:0;top:0;width:30px;height:30px;z-index:6;pointer-events:none;opacity:0;will-change:transform,opacity;filter:drop-shadow(2px 3px 0 rgba(0, 0, 0, .55))}.fantasma svg{width:100%;height:100%;display:block;transform-origin:3px 2px;transition:transform .12s}.fantasma.aperta svg{transform:scale(.85)}@media (max-width:800px){.rodape{grid-template-columns:1fr;grid-template-rows:auto minmax(280px,1fr)}.sub{display:none}.cartao{padding:8px 12px}.cidade,.hora{font-size:15px}.pe{display:none}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <footer class="rodape" id="rodape"> <div class="esq"> <span class="rotulo">Comunidade · três idiomas</span> <p class="marca">ARCKHÉ<span>.</span></p> <p class="sub">Cursos e lives em português, espanhol e inglês. Escolha um ponto e veja que horas são lá agora.</p> <div class="cartoes" id="cartoes"> <span class="placa" id="placa" aria-hidden="true" data-xray="placa ativa · desliza até o cartão escolhido" data-xray-tool="code"></span> <button type="button" class="cartao" data-i="0" aria-pressed="true"> <span class="cidade">São Paulo</span><span class="hora" data-tz="America/Sao_Paulo">--:--</span> <span class="idioma">Cursos em português</span><span class="meta"><span class="utc">UTC</span><span class="estado">--</span></span> </button> <button type="button" class="cartao" data-i="1" aria-pressed="false"> <span class="cidade">Cidade do México</span><span class="hora" data-tz="America/Mexico_City">--:--</span> <span class="idioma">Cursos em espanhol</span><span class="meta"><span class="utc">UTC</span><span class="estado">--</span></span> </button> <button type="button" class="cartao" data-i="2" aria-pressed="false"> <span class="cidade">Nova York</span><span class="hora" data-tz="America/New_York">--:--</span> <span class="idioma">Cursos em inglês</span><span class="meta"><span class="utc">UTC</span><span class="estado">--</span></span> </button> </div> <div class="pe"> <a class="site" href="https://linnoff88-dev.github.io/arckhe-ai/">Arckhé</a> <span><a href="https://linnoff88-dev.github.io/arckhe-ai/">Lives</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/">Buscas</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/">VIP</a></span> <span>© 2026 Arckhé · conteúdo aberto e gratuito</span> </div> </div> <div class="mapa" id="mapa" tabindex="0" aria-label="Mapa ilustrativo. Arraste ou use as setas para mover; escolha um cartão para a capivara caminhar até lá."> <svg id="svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"> <defs> <radialGradient id="nuvem"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient> </defs> <g class="camera" id="camera" data-xray="câmera · mola criticamente amortecida enquadra capivara e destino" data-xray-tool="code"> <g id="cidade"></g> <g id="vivos"></g> </g> </svg> <div class="grao" aria-hidden="true"></div> <span class="legenda" aria-hidden="true">mapa ilustrativo · arraste para mover</span> </div> <div class="fantasma" id="fantasma" aria-hidden="true"> <svg viewBox="0 0 30 30"><path d="M3 2 L3 24 L9 18.5 L13 27 L17 25.2 L13 16.8 L21 16.8 Z" fill="#f3efe7" stroke="#0b0b0d" stroke-width="2" stroke-linejoin="round"/></svg> </div> </footer> <script> /* Raio-X e modos: ?motion=xray mostra o que se move, ?motion=off congela, ?demo=1 repete sem parar */
 window.MOTION = (() => {
   const q = new URLSearchParams(location.search);
   const modo = q.get('motion');
@@ -170,11 +65,7 @@ window.MOTION = (() => {
   };
   setInterval(desenhar, 200);
   return api;
-})();
-</script>
-
-<script>
-(() => {
+})(); </script> <script> (() => {
   'use strict';
   /* ===== parâmetros (espelham o PROMPT.md) ===== */
   const MOLA_PINO = { k: 260, d: 15 };
@@ -599,7 +490,45 @@ window.MOTION = (() => {
     ligar();
   }
   Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]).then(iniciar);
-})();
-</script>
-</body>
-</html>
+})(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

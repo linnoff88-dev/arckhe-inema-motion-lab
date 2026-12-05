@@ -1,84 +1,35 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Botões de geleia · ARCKHÉ Motion Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b0b0d;--bg2:#141217;--fg:#f3efe7;--fg2:#a69d90;--acc:#6C67BD;--ink:#17120f}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow:hidden}
-.palco{position:fixed;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,var(--bg2) 0%,var(--bg) 70%)}
-.cabeca{position:absolute;left:0;right:0;top:clamp(28px,7vh,64px);text-align:center;padding:0 16px}
-.selo{font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-h1{text-wrap:balance;margin:14px 0 10px;font:800 clamp(2rem,6vw,4.2rem)/1.05 Sora,sans-serif;letter-spacing:-.025em}
-.sub{margin:0 auto;max-width:46ch;color:var(--fg2);font-size:clamp(1rem,1.8vw,1.15rem);line-height:1.5}
-
-.mesa{position:absolute;left:50%;transform:translateX(-50%);width:min(800px,100vw);top:clamp(200px,32vh,236px);bottom:84px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:56px 40px;padding:0 16px}
-.painel{position:absolute;left:0;right:0;bottom:clamp(22px,5vh,40px);margin:0;padding:0 16px;text-align:center;font:500 13px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--fg2)}
-.painel b{color:var(--acc);font-weight:500}
-.so-toque{display:none}
-
-/* celular: coluna única centrada no espaço livre, rótulos maiores, painel de contagem no rodapé */
-@media (max-width:480px){
-  .cabeca{top:28px}
-  h1{font-size:1.9rem;margin:10px 0 8px}
-  .sub{font-size:.95rem;max-width:30ch}
-  .so-mouse{display:none}.so-toque{display:inline}
-  .mesa{top:196px;bottom:64px;width:100vw;transform:translateX(-50%) scale(.86);transform-origin:50% 50%;gap:30px 0;align-content:space-evenly}
-  .painel{bottom:22px;font-size:12px}
-}
-.geleia{position:relative;width:220px;height:76px;flex:0 0 auto}
-.geleia > svg{position:absolute;left:0;top:0;width:220px;height:76px;overflow:visible;pointer-events:none;z-index:1}
-.geleia .lip{transform:translateY(6px)}
-.rotulo{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink);font:700 19px/1 Sora,sans-serif;letter-spacing:-.01em;white-space:nowrap;pointer-events:none;transform-origin:50% 50%;will-change:transform}
-.pilula{display:inline-block;height:22px;min-width:24px;padding:0 8px;border-radius:999px;background:rgba(11,11,13,.16);font:600 12px/22px Inter,sans-serif;text-align:center;overflow:hidden;position:relative;vertical-align:middle}
-.pilula span{display:block}
-.pilula.rola span{animation:rola .42s cubic-bezier(.2,1.2,.3,1) both}
-@keyframes rola{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
-.real{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:999px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;z-index:2}
-.real:focus{outline:none}
-.real:focus-visible{outline:3px solid var(--acc);outline-offset:6px}
-/* partículas ficam ATRÁS das peles e dos rótulos de todos os botões: nunca cobrem texto */
-.partic{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:0}
-.queda{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2}
-.partic > *,.queda > *{position:absolute;left:0;top:0;will-change:transform,opacity;pointer-events:none}
-.caixinha{width:34px;height:34px;display:block}
-.selo-cart{position:absolute;right:-8px;top:-12px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--fg);color:var(--ink);font:700 13px/26px Inter,sans-serif;text-align:center;opacity:0;pointer-events:none;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.selo-cart.pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes pop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}
-.dedo{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(243,239,231,.85);background:rgba(243,239,231,.18);pointer-events:none;opacity:0;z-index:50;will-change:transform,opacity}
-.dedo.apertado{background:rgba(226,162,59,.45)}
-
-.xray-caixa{position:fixed;left:0;top:0;border:1px dashed var(--acc);pointer-events:none}
-.xray-rotulo{position:fixed;left:0;top:0;padding:4px 6px;border-radius:4px;background:var(--acc);color:#0b0b0d;font:500 10px/1.2 'JetBrains Mono',monospace;white-space:nowrap;pointer-events:none}
-#xray-layer{position:fixed;inset:0;pointer-events:none;z-index:100}
-
-.parado *,.parado *::before,.parado *::after{transition:none!important}
-.parado .pilula.rola span{animation:none!important}
-.parado .dedo{display:none}
-</style>
-</head>
-<body>
-<main class="palco" id="palco">
-  <header class="cabeca" data-xray="título · topo fixo, sem movimento" data-xray-tool="code">
-    <div class="selo">ARCKHÉ AI · botões</div>
-    <h1>Botões com corpo de geleia.</h1>
-    <p class="sub"><span class="so-mouse">Clique, segure e arraste.</span><span class="so-toque">Toque, segure e puxe.</span> Cada botão tem uma pele macia por baixo do rótulo, e o rótulo acompanha a pele.</p>
-  </header>
-
-  <section class="mesa" id="mesa" data-xray="mesa · grade dos cinco botões" data-xray-tool="code"></section>
-
-  <p class="painel" id="painel" aria-live="polite">inscrições <b id="n-insc">12</b> · curtidas <b id="n-curt">0</b> · kits <b id="n-kit">0</b></p>
-
-  <div class="dedo" id="dedo" aria-hidden="true" data-xray="dedo fantasma · demonstra cada botão até o ponteiro chegar" data-xray-tool="code"></div>
-</main>
-<script>
-(function () {
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Botões de geleia · ARCKHÉ Motion Lab</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg:#0b0b0d;--bg2:#141217;--fg:#f3efe7;--fg2:#a69d90;--acc:#6C67BD;--ink:#17120f}*{box-sizing:border-box}body,html{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow:hidden}.palco{position:fixed;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,var(--bg2) 0,var(--bg) 70%)}.cabeca{position:absolute;left:0;right:0;top:clamp(28px,7vh,64px);text-align:center;padding:0 16px}.selo{font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}h1{text-wrap:balance;margin:14px 0 10px;font:800 clamp(2rem,6vw,4.2rem)/1.05 Sora,sans-serif;letter-spacing:-.025em}.sub{margin:0 auto;max-width:46ch;color:var(--fg2);font-size:clamp(1rem,1.8vw,1.15rem);line-height:1.5}.mesa{position:absolute;left:50%;transform:translateX(-50%);width:min(800px,100vw);top:clamp(200px,32vh,236px);bottom:84px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:56px 40px;padding:0 16px}.painel{position:absolute;left:0;right:0;bottom:clamp(22px,5vh,40px);margin:0;padding:0 16px;text-align:center;font:500 13px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--fg2)}.painel b{color:var(--acc);font-weight:500}.so-toque{display:none}@media (max-width:480px){.cabeca{top:28px}h1{font-size:1.9rem;margin:10px 0 8px}.sub{font-size:.95rem;max-width:30ch}.so-mouse{display:none}.so-toque{display:inline}.mesa{top:196px;bottom:64px;width:100vw;transform:translateX(-50%) scale(.86);transform-origin:50% 50%;gap:30px 0;align-content:space-evenly}.painel{bottom:22px;font-size:12px}}.geleia{position:relative;width:220px;height:76px;flex:0 0 auto}.geleia>svg{position:absolute;left:0;top:0;width:220px;height:76px;overflow:visible;pointer-events:none;z-index:1}.geleia .lip{transform:translateY(6px)}.rotulo{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink);font:700 19px/1 Sora,sans-serif;letter-spacing:-.01em;white-space:nowrap;pointer-events:none;transform-origin:50% 50%;will-change:transform}.pilula{display:inline-block;height:22px;min-width:24px;padding:0 8px;border-radius:999px;background:rgba(11,11,13,.16);font:600 12px/22px Inter,sans-serif;text-align:center;overflow:hidden;position:relative;vertical-align:middle}.pilula span{display:block}.pilula.rola span{animation:rola .42s cubic-bezier(.2,1.2,.3,1) both}@keyframes rola{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}.real{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:999px;background:0 0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;z-index:2}.real:focus{outline:0}.real:focus-visible{outline:3px solid var(--acc);outline-offset:6px}.partic{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:0}.queda{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2}.partic>*,.queda>*{position:absolute;left:0;top:0;will-change:transform,opacity;pointer-events:none}.caixinha{width:34px;height:34px;display:block}.selo-cart{position:absolute;right:-8px;top:-12px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--fg);color:var(--ink);font:700 13px/26px Inter,sans-serif;text-align:center;opacity:0;pointer-events:none;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.4)}.selo-cart.pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}@keyframes pop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}.dedo{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(243,239,231,.85);background:rgba(243,239,231,.18);pointer-events:none;opacity:0;z-index:50;will-change:transform,opacity}.dedo.apertado{background:rgba(108,103,189,.45)}.xray-caixa{position:fixed;left:0;top:0;border:1px dashed var(--acc);pointer-events:none}.xray-rotulo{position:fixed;left:0;top:0;padding:4px 6px;border-radius:4px;background:var(--acc);color:#0b0b0d;font:500 10px/1.2 'JetBrains Mono',monospace;white-space:nowrap;pointer-events:none}#xray-layer{position:fixed;inset:0;pointer-events:none;z-index:100}.parado *,.parado ::after,.parado ::before{transition:none!important}.parado .pilula.rola span{animation:none!important}.parado .dedo{display:none}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <main class="palco" id="palco"> <header class="cabeca" data-xray="título · topo fixo, sem movimento" data-xray-tool="code"> <div class="selo">ARCKHÉ AI · botões</div> <h1>Botões com corpo de geleia.</h1> <p class="sub"><span class="so-mouse">Clique, segure e arraste.</span><span class="so-toque">Toque, segure e puxe.</span> Cada botão tem uma pele macia por baixo do rótulo, e o rótulo acompanha a pele.</p> </header> <section class="mesa" id="mesa" data-xray="mesa · grade dos cinco botões" data-xray-tool="code"></section> <p class="painel" id="painel" aria-live="polite">inscrições <b id="n-insc">12</b> · curtidas <b id="n-curt">0</b> · kits <b id="n-kit">0</b></p> <div class="dedo" id="dedo" aria-hidden="true" data-xray="dedo fantasma · demonstra cada botão até o ponteiro chegar" data-xray-tool="code"></div> </main> <script> (function () {
   var params = location.search;
   var demoParam = /[?&]demo=1\b/.test(params);
   var xrayOn = /[?&]motion=xray\b/.test(params);
@@ -90,7 +41,7 @@ h1{text-wrap:balance;margin:14px 0 10px;font:800 clamp(2rem,6vw,4.2rem)/1.05 Sor
   /* paleta ARCKHÉ: âmbar, creme, grafite (fundo) e um único verde discreto de apoio */
   var BOTOES = [
     {rotulo: 'Inscrever-se', cor: '#6C67BD', claro: '#F4C977', escuro: '#8C5C14', tinta: '#0b0b0d', luz: .42, aro: 'rgba(255,240,210,.6)', acao: 'conta', pilula: 12},
-    {rotulo: 'Curtir', cor: '#2a262d', claro: '#3d3842', escuro: '#0e0d10', tinta: '#f3efe7', luz: .14, aro: 'rgba(226,162,59,.75)', acao: 'coracoes'},
+    {rotulo: 'Curtir', cor: '#2a262d', claro: '#3d3842', escuro: '#0e0d10', tinta: '#f3efe7', luz: .14, aro: 'rgba(108,103,189,.75)', acao: 'coracoes'},
     {rotulo: 'Pegar o kit', cor: '#f3efe7', claro: '#ffffff', escuro: '#a99e8c', tinta: '#0b0b0d', luz: .5, aro: 'rgba(255,255,255,.7)', acao: 'caixa'},
     {rotulo: 'Assistir', cor: '#2a262d', claro: '#3d3842', escuro: '#0e0d10', tinta: '#6C67BD', luz: .14, aro: 'rgba(243,239,231,.35)', acao: 'pulso'},
     {rotulo: 'Baixar kit', cor: '#86A98E', claro: '#B5CFBA', escuro: '#435C49', tinta: '#0b0b0d', luz: .36, aro: 'rgba(240,250,242,.5)', acao: 'seta'}
@@ -468,7 +419,45 @@ h1{text-wrap:balance;margin:14px 0 10px;font:800 clamp(2rem,6vw,4.2rem)/1.05 Sor
   fDe = {x: window.innerWidth / 2, y: window.innerHeight + 40}; fPos = {x: fDe.x, y: fDe.y};
   if (!fantasmaAtivo) dedoEl.style.display = 'none';
   acordar();
-})();
-</script>
-</body>
-</html>
+})(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

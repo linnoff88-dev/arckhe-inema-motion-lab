@@ -1,119 +1,35 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Esta página fugiu · 404 · ARCKHÉ AI</title>
-<meta name="description" content="Página 404 do ARCKHÉ AI: uma capivara corre e pula obstáculos de código.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;700&family=Sora:wght@700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg0: #0b0b0d; --bg1: #111114; --tx: #f3efe7; --amb: #6C67BD; --sky: #697B93;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg0); color: var(--tx); }
-  body { font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  .stage { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden;
-           background: linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 100%); }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-           touch-action: manipulation; cursor: pointer; outline: none; }
-  canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--amb); }
-
-  .hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between;
-         align-items: flex-start; gap: 12px; pointer-events: none;
-         font: 500 13px/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
-  .hud .l, .hud .r { display: flex; flex-direction: column; gap: 4px; }
-  .hud .r { text-align: right; }
-  .hud .dim { color: rgba(243,239,231,.55); }
-  .hud b { color: var(--tx); font-weight: 500; }
-  .hud .rec b { color: var(--amb); }
-  .chip { align-self: flex-start; font-size: 10.5px; letter-spacing: .14em; color: var(--amb);
-          border: 1px solid rgba(226,162,59,.5); border-radius: 999px; padding: 2px 9px;
-          transition: opacity .3s ease; }
-  .chip::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-          background: var(--amb); margin-right: 7px; vertical-align: 1px; animation: blink 1.2s ease-in-out infinite; }
-  .chip.off { opacity: 0; }
-
-  .copy { position: absolute; left: 50%; top: 10%; transform: translateX(-50%); width: min(92%, 760px);
-          text-align: center; pointer-events: none; }
-  h1 { font: 700 clamp(28px, 5.2vw, 60px)/1.05 Sora, Inter, sans-serif; letter-spacing: -0.02em; margin: 0 0 .35em;
-       text-shadow: 0 2px 24px rgba(11,11,13,.9); }
-  .sub { margin: 0 auto 1.1em; max-width: 34em; font-size: clamp(14px, 1.6vw, 18px); line-height: 1.5;
-         color: rgba(243,239,231,.72); text-shadow: 0 1px 12px rgba(11,11,13,.9); }
-  .back { pointer-events: auto; display: inline-flex; align-items: center; gap: .45em; min-height: 44px;
-          padding: 10px 22px; border-radius: 999px; border: 1px solid var(--amb);
-          background: rgba(226,162,59,.12); color: var(--tx); text-decoration: none;
-          font: 500 clamp(14px, 1.4vw, 16px)/1 Inter, sans-serif;
-          transition: transform .2s ease, background-color .2s ease; }
-  .back:hover { background: rgba(226,162,59,.22); transform: translateY(-1px); }
-  .back:focus-visible { outline: 3px solid var(--amb); outline-offset: 3px; }
-  .back .site { color: var(--sky); font-weight: 500; }
-  .back .arw { color: var(--amb); }
-
-  .over { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); text-align: center;
-          pointer-events: none; opacity: 0; transition: opacity .25s ease; width: min(92%, 640px);
-          background: rgba(11,11,13,.72); border: 1px solid rgba(226,162,59,.35); border-radius: 14px; padding: 16px 18px; }
-  .over.on { opacity: 1; }
-  .over strong { display: block; font: 700 clamp(18px, 2.6vw, 26px)/1.25 Sora, sans-serif; }
-  .over span { display: block; margin-top: 6px; font: 500 12px/1.4 "JetBrains Mono", monospace; letter-spacing: .12em;
-               color: rgba(243,239,231,.6); text-transform: uppercase; }
-
-  .rm-note { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 12px;
-             color: rgba(243,239,231,.5); display: none; }
-
-  .in { opacity: 0; transform: translateY(12px); animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards; }
-  .d1 { animation-delay: .12s; } .d2 { animation-delay: .24s; } .d3 { animation-delay: .36s; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-  @keyframes blink { 50% { opacity: .25; } }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  @media (max-width: 520px) {
-    .hud { font-size: 11px; }
-    .copy { top: 15%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .in { opacity: 1; transform: none; animation: none; }
-    .chip::before { animation: none; }
-    .rm-note { display: block; }
-    .back, .over, .chip { transition: none; }
-  }
-</style>
-</head>
-<body>
-<main class="stage" id="stage">
-  <canvas id="game" tabindex="0" role="img"
-    aria-label="Jogo: uma capivara corre por um chão de código e pula obstáculos. Toque, clique ou pressione espaço para pular."></canvas>
-
-  <div class="hud in d3" aria-hidden="true">
-    <div class="l">
-      <span class="dim">404 · ARCKHÉ AI</span>
-      <span class="chip" id="chip">Piloto automático</span>
-    </div>
-    <div class="r">
-      <span class="dim">Distância <b id="dist">0000</b> m</span>
-      <span class="dim rec">Recorde <b id="rec">0000</b> m</span>
-    </div>
-  </div>
-
-  <div class="copy">
-    <h1 class="in">Esta página fugiu.</h1>
-    <p class="sub in d1">Erro 404 — mas a capivara continua correndo. Pule os bugs ou volte para a home.</p>
-    <a class="back in d2" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="arw" aria-hidden="true">←</span><span>Voltar ao <span class="site">ARCKHÉ AI</span></span></a>
-  </div>
-
-  <div class="over" id="over" aria-hidden="true">
-    <strong>Fim de jogo — toque para tentar de novo</strong>
-    <span id="overDist">0000 m · ou aperte espaço</span>
-  </div>
-  <p class="sr" id="live" aria-live="polite"></p>
-  <p class="rm-note">Movimento reduzido: o jogo fica parado.</p>
-</main>
-
-<script>
-(() => {
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Esta página fugiu · 404 · ARCKHÉ AI</title> <meta name="description" content="Página 404 do ARCKHÉ AI: uma capivara corre e pula obstáculos de código."> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;700&family=Sora:wght@700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg0:#0b0b0d;--bg1:#111114;--tx:#f3efe7;--amb:#6C67BD;--sky:#697B93}*{box-sizing:border-box}body,html{margin:0;height:100%;overflow:hidden;background:var(--bg0);color:var(--tx)}body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}.stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(180deg,var(--bg0) 0,var(--bg1) 100%)}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer;outline:0}canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--amb)}.hud{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;font:500 13px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.hud .l,.hud .r{display:flex;flex-direction:column;gap:4px}.hud .r{text-align:right}.hud .dim{color:rgba(243,239,231,.55)}.hud b{color:var(--tx);font-weight:500}.hud .rec b{color:var(--amb)}.chip{align-self:flex-start;font-size:10.5px;letter-spacing:.14em;color:var(--amb);border:1px solid rgba(108,103,189,.5);border-radius:999px;padding:2px 9px;transition:opacity .3s ease}.chip::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amb);margin-right:7px;vertical-align:1px;animation:blink 1.2s ease-in-out infinite}.chip.off{opacity:0}.copy{position:absolute;left:50%;top:10%;transform:translateX(-50%);width:min(92%,760px);text-align:center;pointer-events:none}h1{font:700 clamp(28px, 5.2vw, 60px)/1.05 Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 .35em;text-shadow:0 2px 24px rgba(11,11,13,.9)}.sub{margin:0 auto 1.1em;max-width:34em;font-size:clamp(14px, 1.6vw, 18px);line-height:1.5;color:rgba(243,239,231,.72);text-shadow:0 1px 12px rgba(11,11,13,.9)}.back{pointer-events:auto;display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--amb);background:rgba(108,103,189,.12);color:var(--tx);text-decoration:none;font:500 clamp(14px, 1.4vw, 16px)/1 Inter,sans-serif;transition:transform .2s ease,background-color .2s ease}.back:hover{background:rgba(108,103,189,.22);transform:translateY(-1px)}.back:focus-visible{outline:3px solid var(--amb);outline-offset:3px}.back .site{color:var(--sky);font-weight:500}.back .arw{color:var(--amb)}.over{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s ease;width:min(92%,640px);background:rgba(11,11,13,.72);border:1px solid rgba(108,103,189,.35);border-radius:14px;padding:16px 18px}.over.on{opacity:1}.over strong{display:block;font:700 clamp(18px, 2.6vw, 26px)/1.25 Sora,sans-serif}.over span{display:block;margin-top:6px;font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;color:rgba(243,239,231,.6);text-transform:uppercase}.rm-note{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12px;color:rgba(243,239,231,.5);display:none}.in{opacity:0;transform:translateY(12px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}@keyframes rise{to{opacity:1;transform:none}}@keyframes blink{50%{opacity:.25}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (max-width:520px){.hud{font-size:11px}.copy{top:15%}}@media (prefers-reduced-motion:reduce){.in{opacity:1;transform:none;animation:none}.chip::before{animation:none}.rm-note{display:block}.back,.chip,.over{transition:none}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <main class="stage" id="stage"> <canvas id="game" tabindex="0" role="img" aria-label="Jogo: uma capivara corre por um chão de código e pula obstáculos. Toque, clique ou pressione espaço para pular."></canvas> <div class="hud in d3" aria-hidden="true"> <div class="l"> <span class="dim">404 · ARCKHÉ AI</span> <span class="chip" id="chip">Piloto automático</span> </div> <div class="r"> <span class="dim">Distância <b id="dist">0000</b> m</span> <span class="dim rec">Recorde <b id="rec">0000</b> m</span> </div> </div> <div class="copy"> <h1 class="in">Esta página fugiu.</h1> <p class="sub in d1">Erro 404 — mas a capivara continua correndo. Pule os bugs ou volte para a home.</p> <a class="back in d2" href="https://linnoff88-dev.github.io/arckhe-ai/"><span class="arw" aria-hidden="true">←</span><span>Voltar ao <span class="site">Arckhé</span></span></a> </div> <div class="over" id="over" aria-hidden="true"> <strong>Fim de jogo — toque para tentar de novo</strong> <span id="overDist">0000 m · ou aperte espaço</span> </div> <p class="sr" id="live" aria-live="polite"></p> <p class="rm-note">Movimento reduzido: o jogo fica parado.</p> </main> <script> (() => {
   'use strict';
   const stage = document.getElementById('stage');
   const cv = document.getElementById('game');
@@ -408,10 +324,10 @@
     // lua
     const mx = W * 0.8, my = groundY * (H / W > 1.3 ? 0.62 : 0.36), mr = Math.min(34, W * 0.06);
     const halo = ctx.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 3.2);
-    halo.addColorStop(0, 'rgba(226,162,59,0.10)'); halo.addColorStop(1, 'rgba(226,162,59,0)');
+    halo.addColorStop(0, 'rgba(108,103,189,0.10)'); halo.addColorStop(1, 'rgba(108,103,189,0)');
     ctx.fillStyle = halo; ctx.fillRect(mx - mr * 3.2, my - mr * 3.2, mr * 6.4, mr * 6.4);
-    ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.283); ctx.fillStyle = 'rgba(226,162,59,0.08)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(226,162,59,0.18)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.283); ctx.fillStyle = 'rgba(108,103,189,0.08)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(108,103,189,0.18)'; ctx.lineWidth = 1; ctx.stroke();
 
     // estrelas
     const so = S.scroll * 0.04;
@@ -423,13 +339,13 @@
     }
 
     hill(0.15, groundY - 18, 90, 0.0062, 0.017, '#141418', null);
-    hill(0.35, groundY + 2, 52, 0.011, 0.029, '#19191f', 'rgba(226,162,59,0.10)');
+    hill(0.35, groundY + 2, 52, 0.011, 0.029, '#19191f', 'rgba(108,103,189,0.10)');
 
     // chão
     ctx.fillStyle = '#101013'; ctx.fillRect(0, groundY, W, H - groundY);
-    ctx.strokeStyle = 'rgba(226,162,59,0.40)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(108,103,189,0.40)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
-    ctx.fillStyle = 'rgba(226,162,59,0.18)';
+    ctx.fillStyle = 'rgba(108,103,189,0.18)';
     const step = 46, o1 = S.scroll % step;
     for (let x = -o1; x < W; x += step) ctx.fillRect(x, groundY + 6, 14, 1.5);
     ctx.font = `500 9px ${MONO}`; ctx.textBaseline = 'middle';
@@ -553,7 +469,7 @@
     ctx.beginPath(); ctx.arc(24, -63, 5, 0, 6.283); ctx.fill(); ctx.stroke();
     ctx.fillStyle = C.snout; ctx.beginPath(); ctx.arc(24, -63, 2, 0, 6.283); ctx.fill();
     // bochecha
-    ctx.fillStyle = 'rgba(226,162,59,0.25)';
+    ctx.fillStyle = 'rgba(108,103,189,0.25)';
     ctx.beginPath(); ctx.ellipse(38, -38, 6, 4, 0, 0, 6.283); ctx.fill();
     // olho
     if (crashed) {
@@ -669,7 +585,45 @@
   resize();
   if (reduced) staticScene();
   else { resetRun(true); start(); }
-})();
-</script>
-</body>
-</html>
+})(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

@@ -1,152 +1,40 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cursor amigo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@700;800&display=swap" rel="stylesheet">
-<script>
-  // ?demo=1 demonstração contínua · ?motion=off parado no estado final · ?motion=xray raio-X
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Cursor amigo</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script> // ?demo=1 demonstração contínua · ?motion=off parado no estado final · ?motion=xray raio-X
   (function () {
     var q = location.search, m = (q.match(/[?&]motion=([a-z]+)/) || [])[1] || '';
     window.MOTION = { demo: /[?&]demo=1\b/.test(q), off: m === 'off', xray: m === 'xray' };
     if (MOTION.off) document.documentElement.classList.add('motion-off');
-  })();
-</script>
-<style>
-  :root {
-    --bg: #0b0b0d; --surface: #111114; --fg: #f3efe7; --fg-2: rgba(243,239,231,.62);
-    --accent: #6C67BD; --ink: #0b0b0d; --floor: #141418;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; }
-  body { background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; }
-
-  main {
-    position: relative; height: 100vh; height: 100dvh; width: 100%; overflow: hidden;
-    background: radial-gradient(70% 60% at 50% 20%, rgba(226,162,59,.09), transparent 70%), var(--bg);
-    touch-action: pan-y;
-  }
-  .copy { position: relative; z-index: 2; text-align: center; padding: clamp(28px, 9vh, 96px) 16px 0; }
-  .label { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500; font-size: 12px;
-    letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-  .label b { color: var(--fg); font-weight: 500; }
-  h1 { margin: 16px auto 0; max-width: 12em; font-family: Sora, sans-serif; font-weight: 800;
-    font-size: clamp(2.3rem, min(8vw, 11vh), 5.6rem); line-height: 1; letter-spacing: -.045em; }
-  h1 em { font-style: normal; color: var(--accent); }
-  .lead { margin: 16px auto 0; max-width: 30em; color: var(--fg-2); font-size: clamp(.98rem, 1.8vw, 1.15rem); line-height: 1.5; }
-  .row { margin-top: clamp(18px, 3.5vh, 30px); display: flex; gap: 18px; justify-content: center; align-items: center; flex-wrap: wrap; }
-  .cta {
-    appearance: none; cursor: pointer; font: 600 16px/1 Inter, system-ui, sans-serif; color: var(--ink);
-    background: var(--accent); border: 2.5px solid var(--fg); border-radius: 999px; padding: 15px 24px;
-    box-shadow: 5px 5px 0 var(--fg); transition: transform 120ms ease, box-shadow 120ms ease;
-  }
-  .cta:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--fg); }
-  .cta:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--fg); }
-  .cta:focus-visible, .more:focus-visible, .buddy:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-  .more { color: var(--fg); font-weight: 500; text-decoration: none; border-bottom: 1.5px solid rgba(226,162,59,.6); padding-bottom: 2px; }
-  .more:hover { color: var(--accent); }
-
-  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: var(--floor);
-    border-top: 2.5px solid var(--accent); z-index: 1; }
-  .floor .label { position: absolute; right: 16px; bottom: 14px; color: rgba(243,239,231,.38); }
-  .floor::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(90deg, rgba(243,239,231,.045) 0 1px, transparent 1px 64px),
-      linear-gradient(180deg, rgba(226,162,59,.10), transparent 40%); }
-  .shade { position: absolute; left: 0; bottom: 24%; width: 130px; height: 14px; margin: 0 0 -9px -65px; border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); z-index: 2; pointer-events: none; will-change: transform, opacity; }
-
-  /* mascote */
-  .buddy {
-    position: absolute; left: 0; bottom: 24%; width: 176px; height: 148px; z-index: 3;
-    appearance: none; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 20px;
-    margin-bottom: -15px; will-change: transform;
-  }
-  .lean { width: 100%; height: 100%; transform-origin: 50% 100%; will-change: transform; pointer-events: none; }
-  .buddy svg { width: 100%; height: 100%; overflow: visible; display: block; }
-  .stars { position: absolute; left: 50%; top: 0; width: 0; height: 0; pointer-events: none; }
-  .stars i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; opacity: 0; will-change: transform, opacity; }
-  .stars svg { width: 100%; height: 100%; }
-  .puff { position: absolute; left: 0; bottom: 24%; width: 22px; height: 22px; margin: 0 0 -11px -11px; border-radius: 50%;
-    background: rgba(243,239,231,.5); opacity: 0; pointer-events: none; z-index: 2; will-change: transform, opacity; }
-
-  /* cursor fantasma */
-  .ghost { position: fixed; left: 0; top: 0; width: 30px; height: 30px; pointer-events: none; z-index: 20; opacity: 0; will-change: transform, opacity; }
-  .ghost svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
-  .ring { position: fixed; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%;
-    border: 2px solid var(--accent); pointer-events: none; z-index: 19; opacity: 0; will-change: transform, opacity; }
-
-  @media (max-width: 600px) {
-    .buddy { width: 120px; height: 101px; margin-bottom: -10px; }
-    .shade { width: 90px; margin-left: -45px; }
-    .cta { font-size: 15px; padding: 13px 20px; }
-    .floor .label { left: 16px; right: auto; }
-  }
-  @media (max-height: 560px) { .lead { display: none; } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-  .motion-off *, .motion-off *::before, .motion-off *::after { transition: none !important; }
-</style>
-</head>
-<body>
-<main id="piece">
-  <section class="copy">
-    <div class="label">ARCKHÉ<b>.CLUB</b> · companhia</div>
-    <h1>Um amigo para o seu <em>cursor</em>.</h1>
-    <p class="lead">Aprender IA fica mais leve com companhia. A capivara segue o seu mouse pelo chão e adora um oi.</p>
-    <div class="row">
-      <button class="cta" id="cta" type="button">Dar um oi</button>
-      <a class="more" href="https://linnoff88-dev.github.io/arckhe-ai/">Ver cursos gratuitos →</a>
-    </div>
-  </section>
-
-  <div class="shade" id="shade" aria-hidden="true" data-xray="sombra · encolhe e clareia com a altura do pulo" data-xray-tool="code"></div>
-  <div class="floor" aria-hidden="true"><span class="label">chão · ela segue você</span></div>
-
-  <button class="buddy" id="buddy" type="button" aria-label="Capivara: clique para ela dar uma pirueta. Setas movem a capivara."
-    data-xray="capivara · persegue o cursor com aceleração e freio, patas plantadas, senta parada" data-xray-tool="code">
-    <div class="lean" id="lean">
-      <svg viewBox="0 0 128 108" aria-hidden="true">
-        <g id="face">
-          <g id="body">
-            <g id="legBL"><rect x="-6" y="-2" width="12" height="27" rx="6" fill="#6e4a2c"/></g>
-            <g id="legFL"><rect x="-6" y="-2" width="12" height="27" rx="6" fill="#6e4a2c"/></g>
-            <ellipse cx="62" cy="60" rx="42" ry="25" fill="#9b6b43"/>
-            <ellipse cx="56" cy="51" rx="28" ry="9" fill="#b48459" opacity=".5"/>
-            <g id="legBR"><rect x="-6.5" y="-2" width="13" height="27" rx="6.5" fill="#7a5232"/></g>
-            <g id="legFR"><rect x="-6.5" y="-2" width="13" height="27" rx="6.5" fill="#7a5232"/></g>
-            <g id="head">
-              <rect x="84" y="24" width="34" height="32" rx="13" fill="#9b6b43"/>
-              <rect x="103" y="31" width="19" height="24" rx="9" fill="#7a5232"/>
-              <circle cx="90" cy="24" r="5.5" fill="#7a5232"/>
-              <g id="eye"><ellipse cx="102" cy="34" rx="3" ry="3.3" fill="#17120f"/></g>
-              <circle cx="103" cy="33" r="1" fill="#fff4d6"/>
-              <ellipse cx="118" cy="38" rx="1.6" ry="1.2" fill="#2a1d14"/>
-              <path d="M110 47 Q114 49 118 47" stroke="#2a1d14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            </g>
-            <path d="M80 50 Q92 60 106 54 L104 61 Q91 65 79 57 Z" fill="#6C67BD"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-    <div class="stars" id="stars">
-      <i><svg viewBox="-1 -1 2 2"><path d="M0 -1 L.25 -.25 L1 0 L.25 .25 L0 1 L-.25 .25 L-1 0 L-.25 -.25Z" fill="#6C67BD"/></svg></i>
-      <i><svg viewBox="-1 -1 2 2"><path d="M0 -1 L.25 -.25 L1 0 L.25 .25 L0 1 L-.25 .25 L-1 0 L-.25 -.25Z" fill="#f3efe7"/></svg></i>
-      <i><svg viewBox="-1 -1 2 2"><path d="M0 -1 L.25 -.25 L1 0 L.25 .25 L0 1 L-.25 .25 L-1 0 L-.25 -.25Z" fill="#6C67BD"/></svg></i>
-    </div>
-  </button>
-  <div class="puff"></div><div class="puff"></div><div class="puff"></div><div class="puff"></div><div class="puff"></div><div class="puff"></div>
-</main>
-
-<div class="ring" id="ring" aria-hidden="true"></div>
-<div class="ghost" id="ghost" aria-hidden="true">
-  <svg viewBox="0 0 24 24"><path d="M3 2 L3 19.5 L7.6 15.4 L10.7 22 L13.8 20.6 L10.8 14.2 L17 14 Z" fill="#fffaf0" stroke="#17120f" stroke-width="1.5" stroke-linejoin="round"/></svg>
-</div>
-
-<script>
-(function () {
+  })(); </script> <style>:root{--bg:#0b0b0d;--surface:#111114;--fg:#f3efe7;--fg-2:rgba(243,239,231,.62);--accent:#6C67BD;--ink:#0b0b0d;--floor:#141418}*,::after,::before{box-sizing:border-box}body,html{margin:0;height:100%;overflow:hidden}body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}main{position:relative;height:100vh;height:100dvh;width:100%;overflow:hidden;background:radial-gradient(70% 60% at 50% 20%,rgba(108,103,189,.09),transparent 70%),var(--bg);touch-action:pan-y}.copy{position:relative;z-index:2;text-align:center;padding:clamp(28px,9vh,96px) 16px 0}.label{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.label b{color:var(--fg);font-weight:500}h1{margin:16px auto 0;max-width:12em;font-family:Sora,sans-serif;font-weight:800;font-size:clamp(2.3rem, min(8vw, 11vh), 5.6rem);line-height:1;letter-spacing:-.045em}h1 em{font-style:normal;color:var(--accent)}.lead{margin:16px auto 0;max-width:30em;color:var(--fg-2);font-size:clamp(.98rem, 1.8vw, 1.15rem);line-height:1.5}.row{margin-top:clamp(18px,3.5vh,30px);display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}.cta{appearance:none;cursor:pointer;font:600 16px/1 Inter,system-ui,sans-serif;color:var(--ink);background:var(--accent);border:2.5px solid var(--fg);border-radius:999px;padding:15px 24px;box-shadow:5px 5px 0 var(--fg);transition:transform 120ms ease,box-shadow 120ms ease}.cta:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--fg)}.cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--fg)}.buddy:focus-visible,.cta:focus-visible,.more:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.more{color:var(--fg);font-weight:500;text-decoration:none;border-bottom:1.5px solid rgba(108,103,189,.6);padding-bottom:2px}.more:hover{color:var(--accent)}.floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:var(--floor);border-top:2.5px solid var(--accent);z-index:1}.floor .label{position:absolute;right:16px;bottom:14px;color:rgba(243,239,231,.38)}.floor::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(243,239,231,.045) 0 1px,transparent 1px 64px),linear-gradient(180deg,rgba(108,103,189,.1),transparent 40%)}.shade{position:absolute;left:0;bottom:24%;width:130px;height:14px;margin:0 0 -9px -65px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:2;pointer-events:none;will-change:transform,opacity}.buddy{position:absolute;left:0;bottom:24%;width:176px;height:148px;z-index:3;appearance:none;border:0;padding:0;background:0 0;cursor:pointer;border-radius:20px;margin-bottom:-15px;will-change:transform}.lean{width:100%;height:100%;transform-origin:50% 100%;will-change:transform;pointer-events:none}.buddy svg{width:100%;height:100%;overflow:visible;display:block}.stars{position:absolute;left:50%;top:0;width:0;height:0;pointer-events:none}.stars i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;opacity:0;will-change:transform,opacity}.stars svg{width:100%;height:100%}.puff{position:absolute;left:0;bottom:24%;width:22px;height:22px;margin:0 0 -11px -11px;border-radius:50%;background:rgba(243,239,231,.5);opacity:0;pointer-events:none;z-index:2;will-change:transform,opacity}.ghost{position:fixed;left:0;top:0;width:30px;height:30px;pointer-events:none;z-index:20;opacity:0;will-change:transform,opacity}.ghost svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}.ring{position:fixed;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;z-index:19;opacity:0;will-change:transform,opacity}@media (max-width:600px){.buddy{width:120px;height:101px;margin-bottom:-10px}.shade{width:90px;margin-left:-45px}.cta{font-size:15px;padding:13px 20px}.floor .label{left:16px;right:auto}}@media (max-height:560px){.lead{display:none}}@media (prefers-reduced-motion:reduce){*,::after,::before{transition:none!important}}.motion-off *,.motion-off ::after,.motion-off ::before{transition:none!important}</style> </head> <body> <main id="piece"> <section class="copy"> <div class="label">ARCKHÉ<b>.CLUB</b> · companhia</div> <h1>Um amigo para o seu <em>cursor</em>.</h1> <p class="lead">Aprender IA fica mais leve com companhia. A capivara segue o seu mouse pelo chão e adora um oi.</p> <div class="row"> <button class="cta" id="cta" type="button">Dar um oi</button> <a class="more" href="https://linnoff88-dev.github.io/arckhe-ai/">Ver cursos gratuitos →</a> </div> </section> <div class="shade" id="shade" aria-hidden="true" data-xray="sombra · encolhe e clareia com a altura do pulo" data-xray-tool="code"></div> <div class="floor" aria-hidden="true"><span class="label">chão · ela segue você</span></div> <button class="buddy" id="buddy" type="button" aria-label="Capivara: clique para ela dar uma pirueta. Setas movem a capivara." data-xray="capivara · persegue o cursor com aceleração e freio, patas plantadas, senta parada" data-xray-tool="code"> <div class="lean" id="lean"> <svg viewBox="0 0 128 108" aria-hidden="true"> <g id="face"> <g id="body"> <g id="legBL"><rect x="-6" y="-2" width="12" height="27" rx="6" fill="#6e4a2c"/></g> <g id="legFL"><rect x="-6" y="-2" width="12" height="27" rx="6" fill="#6e4a2c"/></g> <ellipse cx="62" cy="60" rx="42" ry="25" fill="#9b6b43"/> <ellipse cx="56" cy="51" rx="28" ry="9" fill="#b48459" opacity=".5"/> <g id="legBR"><rect x="-6.5" y="-2" width="13" height="27" rx="6.5" fill="#7a5232"/></g> <g id="legFR"><rect x="-6.5" y="-2" width="13" height="27" rx="6.5" fill="#7a5232"/></g> <g id="head"> <rect x="84" y="24" width="34" height="32" rx="13" fill="#9b6b43"/> <rect x="103" y="31" width="19" height="24" rx="9" fill="#7a5232"/> <circle cx="90" cy="24" r="5.5" fill="#7a5232"/> <g id="eye"><ellipse cx="102" cy="34" rx="3" ry="3.3" fill="#17120f"/></g> <circle cx="103" cy="33" r="1" fill="#fff4d6"/> <ellipse cx="118" cy="38" rx="1.6" ry="1.2" fill="#2a1d14"/> <path d="M110 47 Q114 49 118 47" stroke="#2a1d14" stroke-width="1.6" fill="none" stroke-linecap="round"/> </g> <path d="M80 50 Q92 60 106 54 L104 61 Q91 65 79 57 Z" fill="#6C67BD"/> </g> </g> </svg> </div> <div class="stars" id="stars"> <i><svg viewBox="-1 -1 2 2"><path d="M0 -1 L.25 -.25 L1 0 L.25 .25 L0 1 L-.25 .25 L-1 0 L-.25 -.25Z" fill="#6C67BD"/></svg></i> <i><svg viewBox="-1 -1 2 2"><path d="M0 -1 L.25 -.25 L1 0 L.25 .25 L0 1 L-.25 .25 L-1 0 L-.25 -.25Z" fill="#f3efe7"/></svg></i> <i><svg viewBox="-1 -1 2 2"><path d="M0 -1 L.25 -.25 L1 0 L.25 .25 L0 1 L-.25 .25 L-1 0 L-.25 -.25Z" fill="#6C67BD"/></svg></i> </div> </button> <div class="puff"></div><div class="puff"></div><div class="puff"></div><div class="puff"></div><div class="puff"></div><div class="puff"></div> </main> <div class="ring" id="ring" aria-hidden="true"></div> <div class="ghost" id="ghost" aria-hidden="true"> <svg viewBox="0 0 24 24"><path d="M3 2 L3 19.5 L7.6 15.4 L10.7 22 L13.8 20.6 L10.8 14.2 L17 14 Z" fill="#fffaf0" stroke="#17120f" stroke-width="1.5" stroke-linejoin="round"/></svg> </div> <script> (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var piece = $('piece'), buddy = $('buddy'), lean = $('lean'), face = $('face'), bodyG = $('body'), head = $('head'), eye = $('eye');
@@ -464,20 +352,7 @@
 
   function start() { measure(); ready = true; step(16); render(); wake(); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
-})();
-</script>
-
-<!-- Raio-X: ?motion=xray desenha contorno e etiqueta em tudo que se move -->
-<style>
-  .xr-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-  .xr-box { position: absolute; left: 0; top: 0; border: 1.5px dashed #6C67BD; border-radius: 6px; }
-  .xr-tag { position: absolute; left: -1.5px; bottom: 100%; margin-bottom: 3px; white-space: nowrap;
-    font: 500 10px/1.25 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .03em;
-    color: #0b0b0d; background: #6C67BD; padding: 3px 6px; border-radius: 4px; }
-  .xr-box.below .xr-tag { bottom: auto; top: 100%; margin: 3px 0 0; }
-</style>
-<script>
-  (function () {
+})(); </script> <style>.xr-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.xr-box{position:absolute;left:0;top:0;border:1.5px dashed #6c67bd;border-radius:6px}.xr-tag{position:absolute;left:-1.5px;bottom:100%;margin-bottom:3px;white-space:nowrap;font:500 10px/1.25 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.03em;color:#0b0b0d;background:#6c67bd;padding:3px 6px;border-radius:4px}.xr-box.below .xr-tag{bottom:auto;top:100%;margin:3px 0 0}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> (function () {
     if (!window.MOTION || !MOTION.xray) return;
     var els = [].slice.call(document.querySelectorAll('[data-xray]'));
     var layer = document.createElement('div'); layer.className = 'xr-layer'; layer.setAttribute('aria-hidden', 'true');
@@ -496,7 +371,45 @@
       }
     };
     xrayTick(); addEventListener('resize', xrayTick); setTimeout(xrayTick, 600);
-  })();
-</script>
-</body>
-</html>
+  })(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
